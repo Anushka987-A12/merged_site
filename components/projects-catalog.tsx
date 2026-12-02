@@ -47,11 +47,6 @@ export function ProjectsCatalog() {
                     <IconArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-[var(--field-accent)] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </div>
                   <p className="mt-3 max-w-[62ch] text-sm leading-7 text-[var(--muted-ink)]">{project.legacySummary}</p>
-                  <ul className="mt-4 flex flex-wrap gap-2">
-                    {project.keyPoints.slice(0, 2).map((point) => (
-                      <li key={point} className="border border-[color-mix(in_srgb,var(--blue-accent)_22%,transparent)] px-2.5 py-1.5 font-mono text-[9px] text-[var(--muted-ink)]">{point}</li>
-                    ))}
-                  </ul>
                   <span className="mt-6 inline-flex items-center gap-2 font-mono text-[10px] font-bold tracking-[0.16em] text-[var(--field-accent)]">
                     VIEW PROJECT <IconArrowUpRight className="h-3.5 w-3.5" />
                   </span>

@@ -50,7 +50,7 @@
 
 :root {
   color-scheme: dark;
-  --font-open-sans: "Segoe UI Variable Text", "Segoe UI", Inter, Aptos, Arial, sans-serif;
+  --font-open-sans: Bahnschrift, "Segoe UI Variable Text", "Segoe UI", Inter, Arial, sans-serif;
   --font-display: Bahnschrift, "Segoe UI Variable Display", "Segoe UI", Arial, sans-serif;
   --font-code: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --page: #071720;
@@ -1182,6 +1182,81 @@ html.dark [class*="text-gray-4"], html.dark [class*="text-gray-5"], html.dark [c
 }
 .project-source a { white-space: nowrap; }
 
+.team-division-list {
+  display: grid;
+  gap: clamp(36px, 7vw, 88px);
+}
+.team-banner {
+  display: grid;
+  width: 100vw;
+  min-height: clamp(300px, 38vw, 460px);
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--blue-accent) 16%, transparent), transparent 58%),
+    linear-gradient(125deg, color-mix(in srgb, var(--surface) 84%, #08151b), #08151b 72%);
+  text-align: center;
+}
+.team-banner__stars { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+.team-banner__content { position: relative; z-index: 1; width: min(100%, 1000px); padding: 56px 24px; }
+.team-banner__title {
+  margin: 0;
+  color: var(--ink);
+  font-family: Impact, "Arial Narrow", Bahnschrift, sans-serif;
+  font-size: clamp(76px, 13vw, 168px);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.86;
+  text-transform: uppercase;
+  text-shadow: 0 4px 32px rgb(0 0 0 / 42%), 0 0 36px color-mix(in srgb, var(--blue-accent) 16%, transparent);
+}
+.team-division {
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+.team-division + .team-division {
+  padding-top: clamp(36px, 7vw, 88px);
+  border-top: 1px solid color-mix(in srgb, var(--blue-accent) 18%, transparent);
+}
+.team-division__visual { display: grid; width: min(100%, 760px); gap: 10px; }
+.team-division__copy { width: min(100%, 760px); text-align: center; }
+.team-photo-frame,
+.team-member-photo {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px dashed color-mix(in srgb, var(--blue-accent) 38%, transparent);
+  background:
+    radial-gradient(ellipse at 50% 42%, color-mix(in srgb, var(--blue-accent) 12%, transparent), transparent 70%),
+    color-mix(in srgb, var(--surface) 84%, transparent);
+}
+.team-photo-frame { min-height: 260px; aspect-ratio: 1.65; }
+.team-photo-frame__icon { width: 42px; height: 42px; color: color-mix(in srgb, var(--blue-accent) 64%, var(--muted-ink)); }
+.team-see-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 2px;
+  border-bottom: 1px solid color-mix(in srgb, var(--blue-accent) 24%, transparent);
+  color: var(--field-accent);
+  font: 700 10px/1.4 var(--font-code), monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+.team-see-link:hover { border-color: var(--field-accent); color: var(--ink); }
+.team-member-grid { display: grid; width: min(100%, 1120px); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-inline: auto; }
+.team-member-card {
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--blue-accent) 22%, transparent);
+  background: color-mix(in srgb, var(--surface) 84%, transparent);
+}
+.team-member-photo { aspect-ratio: 0.82; border-width: 0 0 1px; border-style: dashed; }
+.team-member-photo__placeholder { display: grid; justify-items: center; gap: 10px; color: var(--muted-ink); font-size: 11px; }
+.team-member-photo .team-photo-frame__icon { width: 36px; height: 36px; }
+.team-member-card__copy { padding: 16px; text-align: center; }
+
 /* Reach-out page */
 .contact-heading {
   padding-bottom: 28px;
@@ -1502,6 +1577,7 @@ html.dark [class*="text-gray-4"], html.dark [class*="text-gray-5"], html.dark [c
 .research-page__note a { color: var(--field-accent); font-weight: 700; }
 
 @media (max-width: 1023px) {
+  .team-member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .forest-ugv {
     --ugv-track-clearance: min(11.33vw, 83.3px);
     --ugv-ground-bottom: calc(16% - min(11.5vw, 84.5px));
@@ -1509,6 +1585,8 @@ html.dark [class*="text-gray-4"], html.dark [class*="text-gray-5"], html.dark [c
   }
 }
 @media (max-width: 767px) {
+  .team-division { gap: 20px; }
+  .team-photo-frame { min-height: 220px; }
   .home-timeline__track::before { left: 14px; }
   .timeline-row,
   .timeline-row[data-side="right"] { justify-content: flex-start; }

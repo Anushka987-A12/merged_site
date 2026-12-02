@@ -1,45 +1,45 @@
 import Link from "next/link";
-import { IconArrowUpRight } from "@tabler/icons-react";
+import { IconPhoto } from "@tabler/icons-react";
 import { SectionAtmosphere } from "@/components/section-atmosphere";
-
-const TEAMS = [
-  { title: "The Board", focus: "Technical leadership and project direction." },
-  { title: "Electronics", focus: "Sensors, circuits, microcontrollers and system integration." },
-  { title: "AI & Robotics", focus: "Autonomy, machine intelligence and robotic systems." },
-  { title: "Mechanical", focus: "Vehicle design, durability and performance." },
-  { title: "Research", focus: "Research, analysis and technical documentation." },
-  { title: "Management", focus: "Planning, coordination and project delivery." },
-];
+import { StarfieldCanvas } from "@/components/starfield-canvas";
+import { TEAM_DIVISIONS } from "@/lib/team-data";
 
 export default function TeamPage() {
   return (
     <main data-background-slot="team" className="relative isolate mx-auto min-h-screen max-w-[1360px] space-y-10 px-5 pb-24 pt-10 md:space-y-14 md:px-10 md:pt-16">
       <SectionAtmosphere variant="team" />
-      <header className="border-b border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] pb-8 md:pb-10">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <h1 className="font-commissioner text-5xl font-bold tracking-tight text-[var(--ink)] md:text-7xl">Our team</h1>
-            <p className="mt-4 max-w-[64ch] text-sm leading-7 text-[var(--muted-ink)] md:text-base">
-              A multidisciplinary student team building autonomous defence systems at MIT Manipal.
-            </p>
-          </div>
-          <Link href="/subsystems" className="inline-flex items-center gap-2 font-mono text-[10px] font-bold tracking-[0.16em] text-[var(--field-accent)]">
-            EXPLORE SUBSYSTEMS <IconArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
+      <header className="team-banner relative isolate left-1/2 -translate-x-1/2 overflow-hidden">
+        <StarfieldCanvas className="team-banner__stars" />
+        <div className="team-banner__content">
+          <h1 className="team-banner__title">Our team</h1>
+          <p className="mx-auto mt-5 max-w-[64ch] text-sm leading-7 text-[var(--muted-ink)] md:text-base">
+            A multidisciplinary student team building autonomous defence systems at MIT Manipal.
+          </p>
         </div>
       </header>
 
-      <section aria-label="Team divisions">
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {TEAMS.map((team) => (
-            <article key={team.title} className="group min-h-40 border border-[color-mix(in_srgb,var(--blue-accent)_22%,transparent)] bg-[color-mix(in_srgb,var(--surface)_84%,transparent)] p-6 transition-colors hover:border-[color-mix(in_srgb,var(--field-accent)_46%,transparent)] sm:p-7">
-              <h3 className="font-commissioner text-2xl font-bold text-[var(--ink)]">{team.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-[var(--muted-ink)]">{team.focus}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
+      <div className="team-division-list">
+        {TEAM_DIVISIONS.map((division) => (
+          <section className="team-division" id={division.slug} key={division.slug} aria-labelledby={`${division.slug}-title`}>
+            <div className="team-division__copy">
+              <h2 id={`${division.slug}-title`} className="font-commissioner text-3xl font-bold tracking-tight text-[var(--ink)] md:text-5xl">
+                {division.title}
+              </h2>
+              <p className="mx-auto mt-4 max-w-[52ch] text-sm leading-7 text-[var(--muted-ink)] md:text-base">
+                {division.focus}
+              </p>
+            </div>
+            <div className="team-division__visual">
+              <div className="team-photo-frame" role="img" aria-label={`${division.title} team photo placeholder`}>
+                <IconPhoto className="team-photo-frame__icon" aria-hidden="true" />
+              </div>
+              <Link className="team-see-link" href={`/team/${division.slug}`}>
+                <span>Meet the team</span>
+              </Link>
+            </div>
+          </section>
+        ))}
+      </div>
     </main>
   );
 }

@@ -1,137 +1,198 @@
 "use client";
-
-import { useState } from "react";
-import Link from "next/link";
+import React, { useState } from "react";
 import {
-  IconBrain,
-  IconCircuitCapacitor,
-  IconRobot,
-  IconSettings,
   IconShieldCheck,
-  IconArrowDownRight,
-  IconChevronDown,
-  IconArrowUpRight,
+  IconSettings,
+  IconCircuitCapacitor,
+  IconSearch,
+  IconRobot,
+  IconCpu,
 } from "@tabler/icons-react";
-import { AnimatePresence, motion } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { SectionAtmosphere } from "@/components/section-atmosphere";
-import { SUBSYSTEMS } from "@/lib/subsystem-data";
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   DATA
+───────────────────────────────────────────────────────────────────────────── */
+interface Division {
+  code: string;
+  title: string;
+  icon: React.ComponentType<{ className?: string }>;
+  summary: string;
+  workAreas: string[];
+}
+
+const DIVISIONS: Division[] = [
+  {
+    code: "S-01",
+    title: "The Board",
+    icon: IconShieldCheck,
+    summary:
+      "Coordinates team strategy, technical roadmaps, competitions and faculty collaboration.",
+    workAreas: ["Technical strategy", "System architecture", "Competition and faculty coordination"],
+  },
+  {
+    code: "S-04",
+    title: "Research",
+    icon: IconSearch,
+    summary:
+      "Studies robotic perception, terrain mapping and sensor fusion, turning results into papers and patents.",
+    workAreas: ["Robotic perception", "Terrain mapping", "Sensor fusion and research"],
+  },
+  {
+    code: "S-05",
+    title: "AI and Robotics",
+    icon: IconRobot,
+    summary:
+      "Builds vehicle autonomy with 3D SLAM, edge AI, obstacle detection and adaptive path planning.",
+    workAreas: ["Autonomous navigation", "3D SLAM and mapping", "Computer vision and obstacle avoidance"],
+  },
+  {
+    code: "S-02",
+    title: "Management",
+    icon: IconSettings,
+    summary:
+      "Plans schedules, budgets, procurement, sponsorships and outreach for the engineering team.",
+    workAreas: ["Planning and scheduling", "Procurement and budgeting", "Sponsorships and outreach"],
+  },
+  {
+    code: "S-03",
+    title: "Electronics",
+    icon: IconCircuitCapacitor,
+    summary:
+      "Designs circuit boards, power systems, telemetry and embedded firmware for our platforms.",
+    workAreas: ["Circuit and power design", "Telemetry and embedded firmware", "Motor and battery control"],
+  },
+  {
+    code: "S-06",
+    title: "Mechanical",
+    icon: IconCpu,
+    summary:
+      "Designs tracked chassis, modular payload mounts and sealed hardware for demanding terrain.",
+    workAreas: ["Tracked chassis and mobility", "Modular payload integration", "Field-ready structures"],
+  },
+];
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   COMPONENTS
+───────────────────────────────────────────────────────────────────────────── */
 
 export default function SubsystemsPage() {
-  const [activeSlug, setActiveSlug] = useState<string | null>(null);
-  const [pinnedSlug, setPinnedSlug] = useState<string | null>(null);
+  const [activeCode, setActiveCode] = useState<string>("S-01");
+  const activeDiv = DIVISIONS.find((d) => d.code === activeCode) || DIVISIONS[0];
+  const ActiveIcon = activeDiv.icon;
+
+  const colors = {
+    textPrimary: "text-[var(--ink)]",
+    textSecondary: "text-[var(--muted-ink)]",
+  };
 
   return (
-    <main data-background-slot="subsystems" className="relative isolate mx-auto min-h-screen max-w-[1360px] space-y-10 px-5 pb-24 pt-10 md:space-y-14 md:px-10 md:pt-16">
-      <SectionAtmosphere variant="subsystems" />
+    <>
+      <main data-background-slot="subsystems" className="relative isolate mx-auto min-h-screen max-w-[1360px] space-y-8 px-5 pb-24 pt-10 md:space-y-12 md:px-10 md:pt-16">
+        <SectionAtmosphere variant="subsystems" />
 
-      <header className="border-b border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] pb-8 md:pb-10">
-        <h1 className="font-commissioner text-5xl font-bold tracking-tight text-[var(--ink)] md:text-7xl">Subsystems</h1>
-      </header>
+        <header className="flex justify-center pt-2">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+          >
+            <h1 className={`font-commissioner text-5xl font-bold leading-none tracking-tight md:text-7xl ${colors.textPrimary}`}>
+              Subsystems
+            </h1>
+          </motion.div>
+        </header>
 
-      <section aria-label="RUGVED subsystems" className="grid items-start gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {SUBSYSTEMS.map((subsystem, index) => {
-          const Icon = {
-            management: IconSettings,
-            robotics: IconRobot,
-            electronics: IconCircuitCapacitor,
-            mechanical: IconShieldCheck,
-            research: IconBrain,
-          }[subsystem.icon];
-          const isActive = activeSlug === subsystem.slug;
-          const detailsId = `division-details-${subsystem.slug}`;
-
-          return (
-            <motion.article
-              key={subsystem.slug}
-              layout
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.32, delay: index * 0.04 }}
-              onPointerEnter={(event) => {
-                if (event.pointerType === "mouse" && !pinnedSlug) {
-                  setActiveSlug(subsystem.slug);
-                }
-              }}
-              onPointerLeave={() => {
-                if (pinnedSlug !== subsystem.slug) {
-                  setActiveSlug((current) => current === subsystem.slug ? null : current);
-                }
-              }}
-              onFocusCapture={() => {
-                if (!pinnedSlug) setActiveSlug(subsystem.slug);
-              }}
-              className={`overflow-hidden border bg-[color-mix(in_srgb,var(--surface)_82%,transparent)] transition-colors ${isActive ? "border-[color-mix(in_srgb,var(--signal-accent)_58%,transparent)] shadow-[0_18px_48px_rgba(0,0,0,0.2)]" : "border-[color-mix(in_srgb,var(--blue-accent)_20%,transparent)]"}`}
-            >
-              <Link
-                href={`/subsystems/${subsystem.slug}`}
-                className="group flex min-h-56 w-full flex-col p-6 text-left outline-none focus-visible:ring-2 focus-visible:ring-[var(--field-accent)] sm:p-7"
-              >
-                <div className="flex items-center gap-4">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center border border-[color-mix(in_srgb,var(--field-accent)_30%,transparent)] bg-[color-mix(in_srgb,var(--field-accent)_8%,transparent)] text-[var(--field-accent)]">
-                    <Icon className="h-5 w-5" />
+        <div className="relative">
+          <div className="theme-rule flex gap-2 overflow-x-auto border-b pb-3 hide-scrollbar md:justify-center" role="group" aria-label="Subsystem divisions">
+            {DIVISIONS.map((d) => {
+              const isSelected = d.code === activeCode;
+              return (
+                <button
+                  key={d.code}
+                  onClick={() => setActiveCode(d.code)}
+                  aria-pressed={isSelected}
+                  aria-controls="active-division-panel"
+                  className={`section-tab flex shrink-0 items-center gap-2.5 px-5 py-4 transition-all duration-300 ${
+                    isSelected
+                      ? "is-active"
+                      : ""
+                  }`}
+                >
+                  <span className="font-commissioner text-lg font-bold tracking-tight md:text-xl">
+                    {d.title}
                   </span>
-                  <h2 className="font-commissioner text-2xl font-bold tracking-tight text-[var(--ink)] md:text-[27px]">{subsystem.title}</h2>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeDiv.code}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.25 }}
+            id="active-division-panel"
+            className="theme-rule py-5 md:py-8"
+          >
+            <div className="flex flex-col">
+              <div className="flex flex-col gap-4 pb-6 md:flex-row md:items-center md:gap-6 md:pb-8">
+                <div className="flex items-center gap-5">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center text-[var(--blue-accent)] md:h-16 md:w-16">
+                    <ActiveIcon className="h-10 w-10 opacity-90 md:h-12 md:w-12" />
+                  </div>
+                  <div>
+                    <h2 className={`font-commissioner text-4xl font-bold leading-tight tracking-tight md:text-6xl ${colors.textPrimary}`}>
+                      {activeDiv.title}
+                    </h2>
+                  </div>
                 </div>
-                <p className="mt-4 text-sm leading-6 text-[var(--muted-ink)]">{subsystem.summary}</p>
-                <span className="mt-auto flex items-center justify-between pt-6 font-mono text-[9px] font-bold tracking-[0.17em] text-[var(--field-accent)]">
-                  VIEW DETAILS <IconArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </span>
-              </Link>
+              </div>
 
-              <button
-                type="button"
-                aria-expanded={isActive}
-                aria-controls={detailsId}
-                onClick={() => {
-                  if (pinnedSlug === subsystem.slug) {
-                    setPinnedSlug(null);
-                    setActiveSlug(null);
-                  } else {
-                    setPinnedSlug(subsystem.slug);
-                    setActiveSlug(subsystem.slug);
-                  }
-                }}
-                className="flex w-full items-center justify-between border-t border-[color-mix(in_srgb,var(--blue-accent)_18%,transparent)] px-6 py-3 text-left font-mono text-[9px] font-bold tracking-[0.17em] text-[var(--muted-ink)] transition-colors hover:text-[var(--field-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--field-accent)] sm:px-7"
-              >
-                {isActive ? "CLOSE QUICK VIEW" : "QUICK VIEW"}
-                <IconChevronDown className={`h-4 w-4 transition-transform duration-300 ${isActive ? "rotate-180" : ""}`} />
-              </button>
+              <div className="grid items-center gap-8 pt-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pt-8">
+                <div
+                  aria-hidden="true"
+                  className="relative flex min-h-[220px] w-full items-center justify-center overflow-hidden border border-[color-mix(in_srgb,var(--blue-accent)_20%,transparent)] bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--blue-accent)_12%,transparent),transparent_68%)] lg:min-h-[360px]"
+                >
+                  <div className="absolute h-48 w-48 rounded-full border border-[color-mix(in_srgb,var(--blue-accent)_18%,transparent)] lg:h-64 lg:w-64" />
+                  <div className="absolute h-32 w-32 rounded-full border border-[color-mix(in_srgb,var(--field-accent)_18%,transparent)] lg:h-44 lg:w-44" />
+                  <ActiveIcon className="relative h-16 w-16 text-[var(--blue-accent)] opacity-80 lg:h-20 lg:w-20" />
+                </div>
 
-              <AnimatePresence initial={false}>
-                {isActive && (
-                  <motion.div
-                    id={detailsId}
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.28, ease: "easeInOut" }}
-                    className="overflow-hidden"
-                  >
-                    <div className="border-t border-[color-mix(in_srgb,var(--blue-accent)_22%,transparent)] px-6 pb-6 pt-5 sm:px-7 sm:pb-7">
-                      <p className="text-sm text-[var(--ink)]"><span className="font-semibold">Lead:</span> {subsystem.leadRole}</p>
-                      <p className="mt-5 text-sm leading-6 text-[var(--muted-ink)]">{subsystem.overview}</p>
-                      <h3 className="mt-5 text-sm font-semibold text-[var(--ink)]">Deliverables</h3>
-                      <ul className="mt-3 grid gap-2">
-                        {subsystem.deliverables.map((deliverable) => (
-                          <li key={deliverable} className="flex items-start gap-2 text-sm text-[var(--ink)]">
-                            <IconArrowDownRight className="mt-0.5 h-4 w-4 shrink-0 text-[var(--field-accent)]" />
-                            {deliverable}
-                          </li>
-                        ))}
-                      </ul>
-                      <div className="mt-5 flex flex-wrap gap-2">
-                        {subsystem.focus.map((focus) => (
-                          <span key={focus} className="border border-[color-mix(in_srgb,var(--blue-accent)_25%,transparent)] px-2.5 py-1.5 font-mono text-[9px] tracking-wide text-[var(--muted-ink)]">{focus}</span>
-                        ))}
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.article>
-          );
-        })}
-      </section>
-    </main>
+                <div className="py-4 flex flex-col justify-center space-y-8">
+                  <p className={`max-w-[60ch] line-clamp-3 text-[15px] leading-relaxed md:text-base ${colors.textPrimary}`}>
+                    {activeDiv.summary}
+                  </p>
+
+                  <div className="theme-rule space-y-4 border-t pt-5">
+                    <h3 id="active-work-areas-heading" className={`text-[11px] uppercase tracking-[0.2em] font-bold ${colors.textSecondary}`}>
+                      Key Work Areas
+                    </h3>
+                    <ul aria-labelledby="active-work-areas-heading" className="flex flex-col items-start gap-3">
+                      {activeDiv.workAreas.map((area) => (
+                        <li
+                          key={area}
+                          className={`inline-flex items-center gap-2 text-sm font-medium md:text-base ${colors.textPrimary}`}
+                        >
+                          <span className="h-1.5 w-1.5 rounded-full bg-[var(--field-accent)]" />
+                          {area}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+      </main>
+    </>
   );
 }

@@ -49,6 +49,26 @@ export default async function SubsystemDetailPage({
         <IconArrowLeft className="h-4 w-4" /> ALL SUBSYSTEMS
       </Link>
 
+      <nav aria-label="Switch subsystem" className="relative z-10 mt-5 flex flex-wrap gap-2">
+        {SUBSYSTEMS.map((item) => {
+          const current = item.slug === subsystem.slug;
+          return (
+            <Link
+              key={item.slug}
+              href={`/subsystems/${item.slug}`}
+              aria-current={current ? "page" : undefined}
+              className={`border px-3 py-1.5 font-mono text-[10px] font-bold tracking-[0.14em] transition-colors ${
+                current
+                  ? "border-[var(--field-accent)] text-[var(--field-accent)]"
+                  : "border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] text-[var(--muted-ink)] hover:text-[var(--field-accent)]"
+              }`}
+            >
+              {item.title.toUpperCase()}
+            </Link>
+          );
+        })}
+      </nav>
+
       <section
         style={{ animationDelay: "0ms" }}
         className="subsystem-detail-reveal relative z-10 mt-8 border-y border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] py-7 md:mt-12 md:py-10"

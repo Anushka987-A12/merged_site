@@ -5,6 +5,8 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import ClickSpark from "@/components/ui/ClickSpark";
 import { ScrollProgress } from "@/components/scroll-progress";
+import { BackToTop } from "@/components/back-to-top";
+import { DIVISION_LINKS } from "@/lib/division-links";
 import { IconBrandGithub, IconBrandInstagram, IconMenu2, IconX } from "@tabler/icons-react";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
@@ -19,22 +21,46 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     { label: "Contact", href: "/contact", route: "/contact", key: "contact" },
   ];
   const isActive = (route: string) => route === "/" ? pathname === "/" : pathname.startsWith(route);
-  const renderNavLinks = (mobile = false) => navLinks.map((link) => (
-    <Link
-      key={link.key}
-      href={link.href}
-      aria-current={isActive(link.route) ? "page" : undefined}
-      className={`site-primary-nav__link${isActive(link.route) ? " is-active" : ""}`}
-      onClick={mobile ? () => setMobileMenuOpen(false) : undefined}
-    >
-      {link.label}
-    </Link>
-  ));
+  const renderNavLinks = (mobile = false) => navLinks.map((link) => {
+    const close = mobile ? () => setMobileMenuOpen(false) : undefined;
+    const anchor = (
+      <Link
+        href={link.href}
+        aria-current={isActive(link.route) ? "page" : undefined}
+        className={`site-primary-nav__link${isActive(link.route) ? " is-active" : ""}`}
+        onClick={close}
+      >
+        {link.label}
+      </Link>
+    );
+    if (link.key !== "subsystems") return <React.Fragment key={link.key}>{anchor}</React.Fragment>;
+
+    const divisionLinks = DIVISION_LINKS.map((division) => (
+      <Link
+        key={division.slug}
+        href={`/subsystems?d=${division.slug}`}
+        className={`site-primary-nav__link${mobile ? " site-primary-nav__sublink" : ""}`}
+        onClick={close}
+      >
+        {division.label}
+      </Link>
+    ));
+    if (mobile) return <React.Fragment key={link.key}>{anchor}{divisionLinks}</React.Fragment>;
+    return (
+      <div key={link.key} className="site-nav-dropdown">
+        {anchor}
+        <div className="site-nav-dropdown__menu">
+          <div className="site-nav-dropdown__panel">{divisionLinks}</div>
+        </div>
+      </div>
+    );
+  });
 
   return (
     <ClickSpark sparkColor="#ffad5e" sparkSize={10} sparkRadius={18} sparkCount={8} duration={420}>
       <div className="site-shell relative min-h-screen overflow-x-clip bg-[var(--page)] text-[var(--ink)] selection:bg-[#8b8f6b]/30">
         <ScrollProgress />
+        <BackToTop />
 
         {/* Tactical Header Strip */}
         <header className="site-header sticky top-0 z-40">

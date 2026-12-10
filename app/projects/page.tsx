@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SectionAtmosphere } from "@/components/section-atmosphere";
+import { AsciiDroneBackground } from "@/components/ascii-drone-background";
 import { ProjectsCatalog } from "@/components/projects-catalog";
 
 export const metadata: Metadata = {
@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <main data-background-slot="projects" className="relative isolate mx-auto min-h-screen max-w-[1360px] space-y-10 px-5 pb-24 pt-10 md:space-y-14 md:px-10 md:pt-16">
-      <SectionAtmosphere variant="projects" />
-      <header className="border-b border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] pb-8 md:pb-10">
+    <main data-background-slot="projects" className="projects-page relative isolate mx-auto min-h-screen max-w-[1360px] space-y-10 px-5 pb-24 pt-10 md:space-y-14 md:px-10 md:pt-16">
+      <AsciiDroneBackground />
+      <header className="projects-page__header border-b border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] pb-8 md:pb-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <h1 className="font-commissioner text-4xl font-bold tracking-tight text-[var(--ink)] md:text-6xl">Projects &amp; research.</h1>

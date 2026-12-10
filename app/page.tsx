@@ -20,6 +20,7 @@ import { TimelineDroneArt } from "@/components/timeline-drone-art";
 import { RugvedWordmark } from "@/components/rugved-wordmark";
 import { ForestMissionScene } from "@/components/forest-mission-scene";
 import { TimelineYearRail } from "@/components/timeline-year-rail";
+import { SponsorWheel } from "@/components/sponsor-wheel";
 import { RUGVED_DATA } from "@/lib/rugved-data";
 
 const EVENTS = RUGVED_DATA.milestones;
@@ -31,16 +32,6 @@ const TIMELINE_COLORS = {
   accentDot: "bg-[var(--field-accent)]",
   iconColor: "var(--blue-accent)",
 };
-
-const SPONSORS = [
-  { name: "Altium Designer", src: "/sponsors/altium.png", w: 182, h: 96 },
-  { name: "OnlyScrews", src: "/sponsors/onlyscrews.png", w: 746, h: 137 },
-  { name: "OpenMV", src: "/sponsors/openmv.png", w: 1076, h: 288 },
-  { name: "RapidHarness", src: "/sponsors/rapidharness.png", w: 496, h: 96 },
-  { name: "Batemo", src: "/sponsors/batemo.png", w: 413, h: 96 },
-  { name: "Protocase", src: "/sponsors/protocase.png", w: 178, h: 96 },
-  { name: "Ansys", src: "/sponsors/ansys.png", w: 299, h: 96 },
-];
 
 type TimelineEvent = (typeof EVENTS)[number];
 const LAST_MILESTONE_INDEX = EVENTS.length - 1;
@@ -614,19 +605,16 @@ export default function Home() {
             <h2 id="about-title" className="home-about__title">
               Engineering the future of defence.
             </h2>
-            <br></br>
             <span className="home-about__rule" aria-hidden="true" />
             <p className="home-about__lede">
-              R.U.G.V.E.D. is a student-led robotics and engineering team
-              focused on the development of autonomous ground vehicles and
-              defense-oriented technologies. Based in an academic environment,
-              we combine classroom learning with hands-on design, prototyping,
-              and testing. Our team works across mechanical design, electronics,
-              control systems, and software to build reliable autonomous
-              platforms. Through research-driven development and practical
-              experimentation, we aim to prepare students for real-world
-              challenges in robotics, autonomous systems, and related
-              engineering fields.
+              R.U.G.V.E.D. is a student-led robotics team at MIT Manipal. We
+              build autonomous ground vehicles and defence-oriented technology
+              through hands-on design, prototyping, and testing.
+            </p>
+            <p className="home-about__lede">
+              Our work spans mechanical design, electronics, control systems,
+              and software. Research and field experimentation prepare students
+              for practical challenges in robotics and autonomous systems.
             </p>
             <div className="home-about__pillars">
               <div className="home-about__pillar">
@@ -759,20 +747,7 @@ export default function Home() {
           </Link>
         </div>
 
-        <ul className="home-sponsors__grid" aria-label="Sponsors and partners">
-          {SPONSORS.map((sponsor) => (
-            <li className="home-sponsors__tile" key={sponsor.name}>
-              <Image
-                src={sponsor.src}
-                alt={`${sponsor.name} logo`}
-                width={sponsor.w}
-                height={sponsor.h}
-                sizes="(min-width: 768px) 200px, 45vw"
-                className="home-sponsors__mark"
-              />
-            </li>
-          ))}
-        </ul>
+        <SponsorWheel />
       </motion.section>
     </main>
   );

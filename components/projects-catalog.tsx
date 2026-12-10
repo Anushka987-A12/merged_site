@@ -82,9 +82,9 @@ export function ProjectsCatalog() {
   };
 
   return (
-    <div className="space-y-16 md:space-y-20">
-      <section aria-labelledby="platforms-heading">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] pb-4">
+    <div className="projects-catalog">
+      <section aria-labelledby="platforms-heading" className="projects-catalog__systems">
+        <div className="projects-section-heading mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] pb-4">
           <h2
             id="platforms-heading"
             className="font-commissioner text-2xl font-bold text-[var(--ink)] md:text-3xl"
@@ -101,7 +101,7 @@ export function ProjectsCatalog() {
         <div
           role="group"
           aria-label="Filter projects by category"
-          className="mb-2 flex flex-wrap items-center gap-1.5"
+          className="projects-catalog__filters mb-2 flex flex-wrap items-center gap-1.5"
         >
           {FILTERS.map((category) => {
             const isActive = category === filter;
@@ -134,11 +134,11 @@ export function ProjectsCatalog() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12 xl:gap-16">
+        <div className="projects-catalog__layout grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12 xl:gap-16">
           <motion.ul
             layout
             transition={{ duration: reduceMotion ? 0 : 0.3, ease: "easeOut" }}
-            className="m-0 list-none border-t border-[color-mix(in_srgb,var(--blue-accent)_22%,transparent)] p-0"
+            className="projects-catalog__list m-0 list-none border-t border-[color-mix(in_srgb,var(--blue-accent)_22%,transparent)] p-0"
           >
             {visible.map((project) => {
               const isPreview = project.slug === preview.slug;
@@ -156,7 +156,8 @@ export function ProjectsCatalog() {
                     href={`/projects/${project.slug}`}
                     onMouseEnter={() => setActiveSlug(project.slug)}
                     onFocus={() => setActiveSlug(project.slug)}
-                    className="group relative flex items-center gap-4 px-2 py-4 outline-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--signal-accent)] md:gap-6 md:px-3 md:py-5"
+                    data-project-active={isPreview ? "true" : undefined}
+                    className="project-list-row group relative flex items-center gap-4 px-2 py-4 outline-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--signal-accent)] md:gap-6 md:px-3 md:py-5"
                   >
                     {isPreview && (
                       <motion.span
@@ -173,7 +174,7 @@ export function ProjectsCatalog() {
                       {project.code}
                     </span>
 
-                    <span className="relative h-11 w-16 shrink-0 overflow-hidden border border-[color-mix(in_srgb,var(--blue-accent)_22%,transparent)] bg-[var(--surface-raised)] lg:hidden">
+                    <span className="project-list-row__thumb relative h-11 w-16 shrink-0 overflow-hidden border border-[color-mix(in_srgb,var(--blue-accent)_22%,transparent)] bg-[var(--surface-raised)] lg:hidden">
                       <Image
                         src={project.image}
                         alt=""
@@ -212,7 +213,7 @@ export function ProjectsCatalog() {
           </motion.ul>
 
           {/* Sticky preview: the one signature moment on this page */}
-          <aside className="hidden lg:block lg:sticky lg:top-[84px]">
+          <aside className="projects-catalog__preview hidden lg:block lg:sticky lg:top-[84px]">
             <AnimatePresence mode="wait" initial={false}>
               <motion.figure
                 key={preview.slug}
@@ -220,13 +221,13 @@ export function ProjectsCatalog() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: reduceMotion ? 0 : 0.18 }}
-                className="m-0"
+                className="projects-preview-card m-0"
               >
                 <Link
                   href={`/projects/${preview.slug}`}
-                  className="group block outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--signal-accent)]"
+                  className="projects-preview-link group block outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--signal-accent)]"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden border border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] bg-[var(--surface-raised)]">
+                  <div className="projects-preview-media relative aspect-[4/3] overflow-hidden border border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] bg-[var(--surface-raised)]">
                     <Image
                       src={preview.image}
                       alt={preview.imageAlt}
@@ -243,7 +244,7 @@ export function ProjectsCatalog() {
                     </span>
                   </div>
 
-                  <figcaption>
+                  <figcaption className="projects-preview-caption">
                     <h3 className="mt-5 font-commissioner text-2xl font-bold tracking-tight text-[var(--ink)]">
                       {preview.title}
                     </h3>
@@ -278,9 +279,9 @@ export function ProjectsCatalog() {
       <section
         id="research"
         aria-labelledby="research-heading"
-        className="scroll-mt-24"
+        className="research-ledger scroll-mt-24"
       >
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] pb-4">
+        <div className="projects-section-heading mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] pb-4">
           <h2
             id="research-heading"
             className="font-commissioner text-2xl font-bold text-[var(--ink)] md:text-3xl"
@@ -289,7 +290,7 @@ export function ProjectsCatalog() {
           </h2>
         </div>
 
-        <table className="w-full border-collapse text-left">
+        <table className="research-ledger__table w-full border-collapse text-left">
           <caption className="sr-only">
             Research papers and patent filings
           </caption>
@@ -319,7 +320,7 @@ export function ProjectsCatalog() {
               <motion.tr
                 key={entry.id}
                 variants={ledgerRow}
-                className="group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 border-b border-[color-mix(in_srgb,var(--blue-accent)_18%,transparent)] py-4 md:table-row md:py-0"
+                className="research-ledger__row group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 border-b border-[color-mix(in_srgb,var(--blue-accent)_18%,transparent)] py-4 md:table-row md:py-0"
               >
                 <td className="col-start-1 row-start-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted-ink)] md:table-cell md:w-40 md:py-4 md:pr-4">
                   {entry.year}
@@ -393,7 +394,7 @@ export function ProjectsCatalog() {
           </motion.tbody>
         </table>
 
-        <div className="mt-5 space-y-1.5 border-t border-[color-mix(in_srgb,var(--blue-accent)_18%,transparent)] pt-4 text-xs leading-6 text-[var(--muted-ink)]">
+        <div className="research-ledger__disclosures mt-5 space-y-1.5 border-t border-[color-mix(in_srgb,var(--blue-accent)_18%,transparent)] pt-4 text-xs leading-6 text-[var(--muted-ink)]">
           <p>{RUGVED_DATA.disclosures.research}</p>
           <p>{RUGVED_DATA.disclosures.patents}</p>
         </div>

@@ -94,3 +94,82 @@
   .home-page .home-hero__title .rugved-wordmark path { animation: none; opacity: 1; transform: none; }
   .home-page .rugved-wordmark { animation: none; }
 }
+/* RUGVED flat field theme: preserve all page sections and layout. */
+:root {
+  --page: #101511;
+  --surface: #1a211b;
+  --surface-raised: #252e25;
+  --ink: #edf0e8;
+  --muted-ink: #adb5a8;
+  --field-accent: #b8c57e;
+  --blue-accent: #87988d;
+  --signal-accent: #d2aa72;
+  --background: var(--page);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --popover: var(--surface);
+  --popover-foreground: var(--ink);
+  --primary: var(--field-accent);
+  --primary-foreground: #172015;
+  --secondary: var(--surface-raised);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-raised);
+  --muted-foreground: var(--muted-ink);
+  --accent: var(--signal-accent);
+  --accent-foreground: #20180e;
+  --border: #39463a;
+  --input: #39463a;
+  --ring: var(--field-accent);
+}
+
+/* Use solid surfaces across the site; keep page content and section order intact. */
+.site-shell {
+  background: var(--page);
+  background-image: none;
+}
+.site-shell::before {
+  background-image: none;
+  opacity: 0;
+}
+.scroll-progress {
+  background: var(--field-accent);
+  box-shadow: none;
+}
+.section-atmosphere__glow,
+.section-atmosphere__pattern {
+  display: none;
+}
+.section-atmosphere__sweep {
+  border-color: color-mix(in srgb, var(--field-accent) 14%, transparent);
+  box-shadow: none;
+  opacity: 0.16;
+  animation: none;
+}
+.tactical-card::before {
+  background: none;
+}
+.sponsor-wheel {
+  background: var(--page);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Keep the forest artwork readable with a steady, even overlay. */
+.home-hero .forest-mission-scene__vignette {
+  background: rgb(7 14 9 / 28%);
+}
+.home-page .home-hero__shade {
+  background: rgb(7 14 9 / 42%);
+}
+
+/* Keep solid, lightly outlined panels consistent across the site. */
+.sponsor-wheel__link {
+  background: var(--surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.sponsor-wheel__logo-surface {
+  background: #e6e9e0;
+}
+

@@ -45,17 +45,14 @@ export function ParallaxHero({ project }: { project: Project }) {
           className="absolute inset-0 bg-[linear-gradient(to_top,var(--page)_0%,color-mix(in_srgb,var(--page)_92%,transparent)_38%,color-mix(in_srgb,var(--page)_58%,transparent)_68%,transparent_100%)]"
         />
 
-        <div className="absolute inset-x-0 bottom-0 p-5 md:p-9">
-          <p className="font-mono text-[10px] font-bold tracking-[0.18em] text-[var(--signal-accent)]">
-            {project.code} · {project.category}
-          </p>
+        <div className="absolute inset-x-0 bottom-0 p-5 text-center md:p-9">
           <h1
             id="project-title"
             className="mt-2 font-commissioner text-[clamp(2.75rem,7vw,5rem)] font-bold leading-[0.95] tracking-[-0.04em] text-[var(--ink)]"
           >
             {project.title}
           </h1>
-          <p className="mt-2 max-w-[48ch] text-sm text-[var(--muted-ink)] md:text-base">
+          <p className="mx-auto mt-2 max-w-[48ch] text-sm text-[var(--muted-ink)] md:text-base">
             {project.subtitle}
           </p>
         </div>

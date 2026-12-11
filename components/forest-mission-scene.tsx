@@ -379,25 +379,6 @@ export function ForestMissionScene() {
       <div className="forest-mission-scene__vignette" />
       <AmbientDetails drones={false} />
 
-      <div className="forest-hud">
-        <div className="forest-hud__corner forest-hud__corner--tl">
-          <span>13.35° N / 74.79° E</span>
-          <strong>MIT Manipal · Western Ghats</strong>
-        </div>
-        <div className="forest-hud__corner forest-hud__corner--tr">
-          <span>Forest patrol</span>
-          <strong>Autonomy · Nominal</strong>
-        </div>
-        <div className="forest-hud__corner forest-hud__corner--bl">
-          <span>Platform</span>
-          <strong>Walrus MK-II / UGV</strong>
-        </div>
-        <div className="forest-hud__corner forest-hud__corner--br">
-          <span>Airborne</span>
-          <strong>Scout swarm · Active</strong>
-        </div>
-      </div>
-
       {Array.from({ length: 6 }, (_, index) => <ScoutDrone key={index} index={index} />)}
       <GroundVehicle />
     </div>

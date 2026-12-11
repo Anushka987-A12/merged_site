@@ -11,11 +11,11 @@ const MILESTONES = [
   { id: 7, year: "2021", type: "achievement", badge: "PRAGYAAN", title: "Pragyaan Fusion Hackathon", detail: "First place · Mechanical and Electrical divisions · NIT Trichy", tag: "NIT TRICHY" },
   { id: 8, year: "2023", type: "achievement", badge: "GUIDING GAZE", title: "OpenCV AI Competition", detail: "International Rank 7 · Only Indian undergraduate team", tag: "COMPUTER VISION" },
   { id: 9, year: "2023–24", type: "achievement", badge: "E-YANTRA", title: "IIT Bombay Robotics Competition", detail: "All India Rank 10", tag: "ROBOTICS" },
-  { id: 10, year: "2024", type: "achievement", badge: "SMART INDIA HACKATHON", title: "National finalist", detail: "Top 5 · Defence theme", tag: "AI TERRAIN NAVIGATION" },
+  { id: 10, year: "2024", type: "achievement", badge: "SMART INDIA HACKATHON", title: "National Finalist", detail: "Top 5 · Defence theme", tag: "AI TERRAIN NAVIGATION" },
   { id: 11, year: "2025", type: "achievement", badge: "AYUSH HABBA", title: "Ayush Habba Hackathon", detail: "First place · ₹25,000 prize · Mangalore", tag: "HACKATHON" },
   { id: 12, year: "2025", type: "achievement", badge: "E-YANTRA", title: "e-Yantra Stage 2", detail: "Among the top 20 teams in India to reach Stage 2", tag: "ROBOTICS" },
   { id: 13, year: "2025", type: "achievement", badge: "WALRUS 2.0", title: "National Defence Expo", detail: "Prototype feature and platform showcase", tag: "FIELD ROBOTICS" },
-  { id: 14, year: "2026", type: "achievement", badge: "TECHSOLSTICE", title: "TechSolstice competitions", detail: "Top 7 and Top 15 finishes · MITB competitions", tag: "COMPETITION RESULTS" },
+  { id: 14, year: "2026", type: "achievement", badge: "TECHSOLSTICE", title: "TechSolstice Competitions", detail: "Top 7 and Top 15 finishes · MITB competitions", tag: "COMPETITION RESULTS" },
 ];
 
 export const RUGVED_DATA = {

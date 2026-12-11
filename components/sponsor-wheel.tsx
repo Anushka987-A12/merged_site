@@ -1,5 +1,9 @@
+"use client";
+
 import Image from "next/image";
-import type { CSSProperties } from "react";
+import { useState } from "react";
+import type { CSSProperties, MouseEvent } from "react";
+import { useReducedMotion } from "motion/react";
 
 const SPONSORS = [
   { name: "SimScale", src: "/sponsors/simscale.png", width: 640, height: 184, url: "https://www.simscale.com/" },
@@ -19,27 +23,48 @@ const SPONSORS = [
 ];
 
 export function SponsorWheel() {
+  const reduceMotion = useReducedMotion();
+  const [pausedIndex, setPausedIndex] = useState<number | null>(null);
+  // Hover/focus never pause the wheel. First click on a logo freezes the
+  // rotation and highlights it; clicking the frozen logo follows its link.
+  const paused = pausedIndex !== null && !reduceMotion;
+
+  const handleLogoClick = (index: number) => (event: MouseEvent<HTMLAnchorElement>) => {
+    if (reduceMotion) return;
+    if (pausedIndex !== index) {
+      event.preventDefault();
+      setPausedIndex(index);
+    }
+  };
+
   return (
     <div className="sponsor-wheel-wrap">
       <div
-        className="sponsor-wheel"
+        className={`sponsor-wheel${paused ? " is-paused" : ""}`}
         role="group"
         aria-label="Rotating cylinder of RUGVED sponsors and partners"
+        onMouseLeave={() => setPausedIndex(null)}
       >
         <ul className="sponsor-wheel__track" aria-label="Visit a sponsor's website">
           {SPONSORS.map((sponsor, index) => {
             const style = {
               "--sponsor-angle": `${(index * 360) / SPONSORS.length}deg`,
             } as CSSProperties;
+            const selected = pausedIndex === index;
 
             return (
-              <li className="sponsor-wheel__item" key={sponsor.name} style={style}>
+              <li
+                className={`sponsor-wheel__item${selected && paused ? " is-selected" : ""}`}
+                key={sponsor.name}
+                style={style}
+              >
                 <a
                   className="sponsor-wheel__link"
                   href={sponsor.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Visit ${sponsor.name} website (opens in a new tab)`}
+                  onClick={handleLogoClick(index)}
                 >
                   <span className="sponsor-wheel__logo-surface">
                     <Image
@@ -58,9 +83,6 @@ export function SponsorWheel() {
           })}
         </ul>
       </div>
-      <p className="sponsor-wheel__hint">
-        Hover or focus a logo to pause and highlight it · Select a logo to visit
-      </p>
     </div>
   );
 }

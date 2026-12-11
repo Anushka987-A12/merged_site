@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  IconArrowDown,
   IconArrowUpRight,
   IconFileText,
   IconTrophy,
@@ -540,15 +539,6 @@ export default function Home() {
               Meet the team
             </Link>
           </div>
-          <ul className="home-hero__meta" aria-label="Core capabilities">
-            <li>WALRUS UGV</li>
-            <li>UAV SWARM</li>
-            <li>AI AUTONOMY</li>
-          </ul>
-          <a href="#about" className="home-hero__scroll">
-            <span>Scroll to explore</span>
-            <IconArrowDown className="h-4 w-4" aria-hidden="true" />
-          </a>
         </div>
       </section>
 
@@ -588,9 +578,6 @@ export default function Home() {
                 className="home-about__photo"
               />
               <span className="home-about__scan" aria-hidden="true" />
-              <figcaption className="home-about__tag">
-                <span>Team</span> 26–27
-              </figcaption>
             </div>
           </motion.figure>
 
@@ -603,7 +590,7 @@ export default function Home() {
             transition={{ duration: 0.55, ease: "easeOut" }}
           >
             <h2 id="about-title" className="home-about__title">
-              Engineering the future of defence.
+              Engineering the Future of Defence
             </h2>
             <span className="home-about__rule" aria-hidden="true" />
             <p className="home-about__lede">
@@ -653,22 +640,16 @@ export default function Home() {
         className="home-timeline space-y-7"
       >
         <div className="home-timeline__frame">
-          <header className="home-timeline__header">
+          <header className="home-timeline__header home-timeline__header--centered">
             <div>
               <h2 className="font-commissioner text-3xl font-bold tracking-tight text-[var(--ink)] md:text-4xl">
-                Our milestones.
+                Our Milestones
               </h2>
               <p className="mt-3 max-w-[52ch] text-sm leading-7 text-[var(--muted-ink)]">
                 From makerthon wins to a national defence expo showcase — a
                 decade of student-built robotics.
               </p>
             </div>
-            <Link
-              href="/accomplishments"
-              className="inline-flex shrink-0 items-center gap-2 font-mono text-[10px] font-bold tracking-[0.16em] text-[var(--field-accent)]"
-            >
-              FULL RECORD <IconArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
           </header>
           <div className="timeline-layout">
             {/* flex row: sticky year-rail on the left, existing track on the right */}
@@ -700,26 +681,6 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <footer className="home-timeline__source">
-            <span className="flex flex-wrap items-center gap-4">
-              <a
-                href="https://rugved.co.in/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                RUGVED
-                <IconArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-              <a
-                href="https://www.manipal.edu/content/dam/manipal/mu/mit/images/ad_sw/Ingenuity2022.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                MAHE
-                <IconArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            </span>
-          </footer>
         </div>
       </motion.section>
 
@@ -735,7 +696,7 @@ export default function Home() {
         <div className="home-sponsors__head">
           <div>
             <h2 id="sponsors-title" className="home-sponsors__title">
-              Support student-led robotics.
+              Support Student-Led Robotics
             </h2>
             <p className="home-sponsors__copy">
               Partner with the team on components, field testing and competition
@@ -743,7 +704,7 @@ export default function Home() {
             </p>
           </div>
           <Link href="/contact" className="home-sponsors__cta">
-            BECOME A SPONSOR <IconArrowUpRight className="h-3.5 w-3.5" />
+            Become a sponsor <IconArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 

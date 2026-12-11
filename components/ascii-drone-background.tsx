@@ -21,6 +21,8 @@ export function AsciiDroneBackground() {
               <span className="ascii-drone-background__hub">+</span>
             </span>
           ))}
+          <span className="ascii-drone-background__strobe ascii-drone-background__strobe--port" />
+          <span className="ascii-drone-background__strobe ascii-drone-background__strobe--starboard" />
         </span>
       ))}
     </div>

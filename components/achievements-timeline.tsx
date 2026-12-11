@@ -666,12 +666,6 @@ export function AchievementsTimeline({ milestones }: AchievementsTimelineProps) 
 
       <section ref={sectionRef} className="at-section" aria-label="Achievements timeline">
 
-        {/* ── "Scroll to explore" hint ──────────────── */}
-        <div className="at-scroll-hint" aria-hidden="true">
-          <span>Scroll to explore</span>
-          <span className="at-scroll-hint__arrow" />
-        </div>
-
         <div className="at-layout">
           {/* ════════════════════════════════════════
               LEFT — Sticky year rail
@@ -734,23 +728,11 @@ export function AchievementsTimeline({ milestones }: AchievementsTimelineProps) 
                       {entry.year}
                     </p>
 
-                    {/* Badge pill */}
-                    {entry.badge && (
-                      <span className="at-entry__badge">{entry.badge}</span>
-                    )}
-
                     {/* Title */}
                     <h3 className="at-entry__title">{entry.title}</h3>
 
                     {/* Blurb */}
                     <p className="at-entry__blurb">{entry.detail}</p>
-
-                    {/* Tag */}
-                    {entry.tag && (
-                      <p className="at-entry__tag" aria-hidden="true">
-                        ◈ {entry.tag}
-                      </p>
-                    )}
 
                     {/* Stat chips with odometer animation */}
                     {entry.stats && entry.stats.length > 0 && (
@@ -769,11 +751,6 @@ export function AchievementsTimeline({ milestones }: AchievementsTimelineProps) 
                 </li>
               );
             })}
-
-            {/* "…to be continued" terminator */}
-            <li aria-hidden="true">
-              <p className="at-continued">…to be continued</p>
-            </li>
           </ol>
         </div>
       </section>

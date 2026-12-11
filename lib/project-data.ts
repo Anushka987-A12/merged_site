@@ -25,7 +25,7 @@ export const PROJECTS: Project[] = [
     code: "P-01",
     title: "WALRUS",
     subtitle: "Unmanned ground vehicle (UGV)",
-    category: "GROUND PLATFORM",
+    category: "Ground Platform",
     image: "/walrus-ugv.jpeg",
     imageAlt: "RUGVED WALRUS tracked ground vehicle with a drone mounted on top",
     summary:
@@ -71,7 +71,7 @@ export const PROJECTS: Project[] = [
     code: "P-02",
     title: "UAV SWARM",
     subtitle: "Coordinated unmanned aerial systems",
-    category: "AERIAL PLATFORM",
+    category: "Aerial Platform",
     image: "/aerial-wing.jpeg",
     imageAlt: "RUGVED unmanned aerial vehicle shown as part of a coordinated swarm",
     summary:

@@ -4,69 +4,86 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import {
+  IconArrowRight,
   IconArrowUpRight,
   IconFileText,
   IconShieldLock,
 } from "@tabler/icons-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import type { Variants } from "motion/react";
+import BounceCards from "@/components/ui/BounceCards";
 import { RUGVED_DATA } from "@/lib/rugved-data";
 
+// Display order is intentional: WALRUS (UGV) first, UAV swarm second.
 const PROJECTS = RUGVED_DATA.projects;
+
+/** Fan imagery per project — one UGV shot, one drone shot. */
+const FAN_SHOTS: Record<string, { src: string; alt: string }[]> = {
+  walrus: [{ src: "/walrus-ugv.jpeg", alt: "WALRUS UGV in the field" }],
+  drone: [{ src: "/aerial-wing.jpeg", alt: "RUGVED unmanned aerial vehicle" }],
+};
+
+const FAN_SPREAD = 210;
+const FAN_CARD = 200;
+const FAN_WIDTH = 235;
 
 const FILTERS: string[] = [
   "All",
   ...Array.from(new Set(PROJECTS.map((project) => project.category))),
 ];
 
-const FILTER_SPRING = { type: "spring", stiffness: 420, damping: 36 } as const;
-
 type LedgerRow = {
   id: string;
-  year: string;
+  venue: string;
   title: string;
-  meta?: string;
-  type: "PAPER" | "PATENT";
+  detail?: string;
+  publisher?: string;
+  type: "Paper" | "Patent";
   href?: string;
 };
 
 const LEDGER: LedgerRow[] = [
   ...RUGVED_DATA.research.map((paper) => ({
     id: paper.title,
-    year: paper.year,
+    venue: paper.year,
     title: paper.title,
-    type: "PAPER" as const,
+    detail: paper.authors,
+    publisher: paper.publisher,
+    type: "Paper" as const,
     href: paper.href,
   })),
   ...RUGVED_DATA.patents.map((patent) => ({
     id: patent.applicationNumber,
-    year: "—",
+    venue: "Patent Filing",
     title: patent.title,
-    meta: `APP ${patent.applicationNumber} · ${patent.status}`,
-    type: "PATENT" as const,
+    detail: `Application ${patent.applicationNumber} · ${patent.status}`,
+    type: "Patent" as const,
   })),
 ];
 
-const ledgerList: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.05, delayChildren: 0.05 } },
-};
+const PUB_FILTERS = ["All", "Paper", "Patent"] as const;
+type PubFilter = (typeof PUB_FILTERS)[number];
 
-const ledgerRow: Variants = {
-  hidden: { y: 6 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.28, ease: "easeOut" } },
-};
+/** React Bits–style spotlight: tracks the cursor for a radial glow. */
+function handleSpotlight(event: React.MouseEvent<HTMLElement>) {
+  const el = event.currentTarget;
+  const rect = el.getBoundingClientRect();
+  el.style.setProperty("--mx", `${event.clientX - rect.left}px`);
+  el.style.setProperty("--my", `${event.clientY - rect.top}px`);
+}
 
 export function ProjectsCatalog() {
   const reduceMotion = useReducedMotion();
   const [filter, setFilter] = useState("All");
   const [activeSlug, setActiveSlug] = useState(PROJECTS[0].slug);
+  const [pubFilter, setPubFilter] = useState<PubFilter>("All");
 
   const visible =
     filter === "All"
       ? PROJECTS
       : PROJECTS.filter((project) => project.category === filter);
 
+  // Sticky selection: hover or click selects; if nothing matches (e.g. after
+  // filtering), fall back to the first visible project — never empty.
   const preview =
     visible.find((project) => project.slug === activeSlug) ??
     visible[0] ??
@@ -81,27 +98,43 @@ export function ProjectsCatalog() {
     if (nextVisible[0]) setActiveSlug(nextVisible[0].slug);
   };
 
+  const shownLedger =
+    pubFilter === "All"
+      ? LEDGER
+      : LEDGER.filter((entry) => entry.type === pubFilter);
+
+  // Vertical bounce fan: one image card per shot, UGV shots first.
+  const fanFlat = visible.flatMap((project) =>
+    (
+      FAN_SHOTS[project.slug] ?? [{ src: project.image, alt: project.imageAlt }]
+    ).map((shot) => ({ ...shot, slug: project.slug })),
+  );
+  const fanHeight = (fanFlat.length - 1) * FAN_SPREAD + FAN_CARD + 32;
+
+  const selectFanIndex = (index: number) => {
+    const slug = fanFlat[index]?.slug;
+    if (slug) setActiveSlug(slug);
+  };
+
   return (
-    <div className="space-y-16 md:space-y-20">
-      <section aria-labelledby="platforms-heading">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] pb-4">
+    <div className="projects-catalog">
+      <section
+        aria-labelledby="platforms-heading"
+        className="projects-catalog__systems"
+      >
+        <div className="projects-section-heading projects-section-heading--centered mb-5 border-b border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] pb-4 text-center">
           <h2
             id="platforms-heading"
             className="font-commissioner text-2xl font-bold text-[var(--ink)] md:text-3xl"
           >
-            Field systems
+            Field Systems
           </h2>
-          <p className="hidden max-w-[38ch] text-[11px] leading-6 text-[var(--muted-ink)] lg:block">
-            Hover or focus a line to preview the platform. Open it for the full
-            dossier.
-          </p>
         </div>
 
-        {/* Filter chips with a sliding pill */}
         <div
           role="group"
           aria-label="Filter projects by category"
-          className="mb-2 flex flex-wrap items-center gap-1.5"
+          className="projects-catalog__filters mb-6 flex flex-wrap items-center gap-1.5"
         >
           {FILTERS.map((category) => {
             const isActive = category === filter;
@@ -120,7 +153,11 @@ export function ProjectsCatalog() {
                 {isActive && (
                   <motion.span
                     layoutId="project-filter-pill"
-                    transition={reduceMotion ? { duration: 0 } : FILTER_SPRING}
+                    transition={
+                      reduceMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 420, damping: 36 }
+                    }
                     aria-hidden="true"
                     className="absolute inset-0 rounded-full border border-[color-mix(in_srgb,var(--field-accent)_45%,transparent)] bg-[color-mix(in_srgb,var(--field-accent)_12%,var(--surface))]"
                   />
@@ -129,271 +166,228 @@ export function ProjectsCatalog() {
               </button>
             );
           })}
-          <span aria-live="polite" className="sr-only">
-            {String(visible.length).padStart(2, "0")} visible
-          </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12 xl:gap-16">
-          <motion.ul
-            layout
-            transition={{ duration: reduceMotion ? 0 : 0.3, ease: "easeOut" }}
-            className="m-0 list-none border-t border-[color-mix(in_srgb,var(--blue-accent)_22%,transparent)] p-0"
-          >
-            {visible.map((project) => {
-              const isPreview = project.slug === preview.slug;
-              return (
-                <motion.li
-                  key={project.slug}
-                  layout
-                  transition={{
-                    duration: reduceMotion ? 0 : 0.3,
-                    ease: "easeOut",
-                  }}
-                  className="border-b border-[color-mix(in_srgb,var(--blue-accent)_22%,transparent)]"
-                >
-                  <Link
-                    href={`/projects/${project.slug}`}
-                    onMouseEnter={() => setActiveSlug(project.slug)}
-                    onFocus={() => setActiveSlug(project.slug)}
-                    className="group relative flex items-center gap-4 px-2 py-4 outline-none focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--signal-accent)] md:gap-6 md:px-3 md:py-5"
-                  >
-                    {isPreview && (
-                      <motion.span
-                        layoutId="project-row-highlight"
-                        transition={
-                          reduceMotion ? { duration: 0 } : FILTER_SPRING
-                        }
-                        aria-hidden="true"
-                        className="absolute inset-0 bg-[color-mix(in_srgb,var(--surface-raised)_58%,transparent)]"
-                      />
-                    )}
-
-                    <span className="relative w-9 shrink-0 font-mono text-[10px] font-bold tracking-[0.12em] text-[var(--field-accent)] md:w-11">
-                      {project.code}
+        <div className="projects-catalog__layout grid grid-cols-1 gap-6 lg:grid-cols-[316px_minmax(0,1fr)] lg:gap-8">
+          <div className="fan-wrap">
+            <BounceCards
+              key={filter}
+              images={fanFlat}
+              overlays={fanFlat.map((shot) => {
+                const project =
+                  PROJECTS.find((p) => p.slug === shot.slug) ?? PROJECTS[0];
+                return (
+                  <span key={shot.slug} className="fan-card-label">
+                    <span className="fan-card-label__code">{project.code}</span>
+                    <span className="fan-card-label__title">
+                      {project.title}
                     </span>
-
-                    <span className="relative h-11 w-16 shrink-0 overflow-hidden border border-[color-mix(in_srgb,var(--blue-accent)_22%,transparent)] bg-[var(--surface-raised)] lg:hidden">
-                      <Image
-                        src={project.image}
-                        alt=""
-                        fill
-                        sizes="64px"
-                        className="object-cover"
-                      />
+                    <span className="fan-card-label__sub">
+                      {project.subtitle}
                     </span>
-
-                    <span className="relative min-w-0 flex-1">
-                      <span className="block truncate font-commissioner text-xl font-bold tracking-tight text-[var(--ink)] md:text-2xl">
-                        {project.title}
-                      </span>
-                      <span className="mt-0.5 block truncate text-[11px] text-[var(--muted-ink)]">
-                        {project.subtitle}
-                      </span>
-                    </span>
-
-                    <span className="relative hidden shrink-0 font-mono text-[9px] tracking-[0.16em] text-[var(--muted-ink)] sm:block">
-                      {project.category}
-                    </span>
-
-                    <IconArrowUpRight
-                      aria-hidden="true"
-                      className="relative h-5 w-5 shrink-0 text-[var(--field-accent)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    />
-
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-[var(--field-accent)] transition-transform duration-300 group-hover:scale-x-100 group-focus-visible:scale-x-100"
-                    />
-                  </Link>
-                </motion.li>
-              );
-            })}
-          </motion.ul>
-
-          {/* Sticky preview: the one signature moment on this page */}
-          <aside className="hidden lg:block lg:sticky lg:top-[84px]">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.figure
-                key={preview.slug}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: reduceMotion ? 0 : 0.18 }}
-                className="m-0"
-              >
-                <Link
-                  href={`/projects/${preview.slug}`}
-                  className="group block outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--signal-accent)]"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden border border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] bg-[var(--surface-raised)]">
-                    <Image
-                      src={preview.image}
-                      alt={preview.imageAlt}
-                      fill
-                      sizes="(min-width: 1024px) 40vw, 100vw"
-                      className="object-cover"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/55 to-transparent"
-                    />
-                    <span className="absolute left-4 top-4 border border-[color-mix(in_srgb,var(--field-accent)_42%,transparent)] bg-[color-mix(in_srgb,var(--page)_74%,transparent)] px-2.5 py-1.5 font-mono text-[9px] font-bold tracking-[0.14em] text-[var(--field-accent)] backdrop-blur-sm">
-                      {preview.code} · {preview.category}
-                    </span>
-                  </div>
-
-                  <figcaption>
-                    <h3 className="mt-5 font-commissioner text-2xl font-bold tracking-tight text-[var(--ink)]">
-                      {preview.title}
-                    </h3>
-                    <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-[var(--muted-ink)]">
-                      {preview.subtitle}
-                    </p>
-
-                    <ul className="mt-5 m-0 list-none border-t border-[color-mix(in_srgb,var(--blue-accent)_22%,transparent)] p-0">
-                      {preview.keyPoints.slice(0, 3).map((point) => (
-                        <li
-                          key={point}
-                          className="border-b border-[color-mix(in_srgb,var(--blue-accent)_16%,transparent)] py-2.5 text-[12px] leading-6 text-[var(--ink)]"
-                        >
-                          {point}
-                        </li>
-                      ))}
-                    </ul>
-
-                    <span className="mt-5 inline-flex items-center gap-2 font-mono text-[9px] font-bold tracking-[0.18em] text-[var(--field-accent)]">
-                      OPEN DOSSIER
+                    <Link
+                      href={`/projects/${project.slug}`}
+                      className="fan-card-label__open"
+                      aria-label={`Open the ${project.title} dossier`}
+                    >
+                      Open dossier
                       <IconArrowUpRight className="h-3.5 w-3.5" />
-                    </span>
-                  </figcaption>
-                </Link>
-              </motion.figure>
+                    </Link>
+                  </span>
+                );
+              })}
+              orientation="vertical"
+              className="bounce-fan"
+              containerWidth={FAN_WIDTH}
+              containerHeight={fanHeight}
+              cardSize={FAN_CARD}
+              spread={FAN_SPREAD}
+              rotation={8}
+              arc={0}
+              pushDistance={14}
+              hoverScale={1.04}
+              bounciness={0.6}
+              animationDelay={0.4}
+              animationStagger={0.08}
+              borderWidth={4}
+              borderColor="#345663"
+              radius={24}
+              shadow
+              enableHover
+              onCardClick={selectFanIndex}
+              onCardHover={selectFanIndex}
+            />
+          </div>
+
+          {/* Live dossier panel: mirrors the selected card. */}
+          <aside className="projects-catalog__preview">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={preview.slug}
+                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
+                transition={{ duration: 0.22, ease: "easeOut" }}
+                onMouseMove={handleSpotlight}
+                className="project-preview spotlight-card is-active"
+              >
+                <div className="project-preview__media">
+                  <Image
+                    src={preview.image}
+                    alt={preview.imageAlt}
+                    fill
+                    sizes="(min-width: 1024px) 40vw, 100vw"
+                    className="object-contain"
+                  />
+                </div>
+                <div className="project-preview__body">
+                  <p className="project-card__kicker">
+                    {preview.code} · {preview.category}
+                  </p>
+                  <h3 className="project-preview__title">{preview.title}</h3>
+                  <p className="project-card__subtitle">{preview.subtitle}</p>
+                  <ul className="project-preview__points">
+                    {preview.keyPoints.map((point) => (
+                      <li key={point}>{point}</li>
+                    ))}
+                  </ul>
+                  <Link
+                    href={`/projects/${preview.slug}`}
+                    className="project-preview__cta"
+                  >
+                    Open {preview.title} dossier
+                    <IconArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </motion.div>
             </AnimatePresence>
           </aside>
         </div>
       </section>
 
-      {/* Research as a ledger */}
+      {/* Research & patents as an editorial card grid */}
       <section
         id="research"
         aria-labelledby="research-heading"
-        className="scroll-mt-24"
+        className="research-ledger scroll-mt-24"
       >
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] pb-4">
+        <div className="projects-section-heading projects-section-heading--centered mb-5 border-b border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] pb-4 text-center">
           <h2
             id="research-heading"
             className="font-commissioner text-2xl font-bold text-[var(--ink)] md:text-3xl"
           >
-            Research &amp; patents
+            Research &amp; Patents
           </h2>
         </div>
 
-        <table className="w-full border-collapse text-left">
-          <caption className="sr-only">
-            Research papers and patent filings
-          </caption>
-          <thead className="hidden md:table-header-group">
-            <tr className="border-b border-[color-mix(in_srgb,var(--blue-accent)_22%,transparent)] font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--muted-ink)]">
-              <th scope="col" className="py-3 pr-4 font-medium">
-                Year
-              </th>
-              <th scope="col" className="py-3 pr-4 font-medium">
-                Title
-              </th>
-              <th scope="col" className="py-3 pr-4 font-medium">
-                Type
-              </th>
-              <th scope="col" className="py-3 text-right font-medium">
-                Link
-              </th>
-            </tr>
-          </thead>
-          <motion.tbody
-            variants={ledgerList}
-            initial={reduceMotion ? false : "hidden"}
-            whileInView="show"
-            viewport={{ once: true, margin: "-40px" }}
-          >
-            {LEDGER.map((entry) => (
-              <motion.tr
-                key={entry.id}
-                variants={ledgerRow}
-                className="group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 border-b border-[color-mix(in_srgb,var(--blue-accent)_18%,transparent)] py-4 md:table-row md:py-0"
+        <div
+          role="group"
+          aria-label="Filter publications by type"
+          className="projects-catalog__filters mb-6 flex flex-wrap items-center gap-1.5"
+        >
+          {PUB_FILTERS.map((kind) => {
+            const isActive = kind === pubFilter;
+            return (
+              <button
+                key={kind}
+                type="button"
+                onClick={() => setPubFilter(kind)}
+                aria-pressed={isActive}
+                className={`relative rounded-full px-3.5 py-2 font-mono text-[9px] font-bold uppercase tracking-[0.16em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--signal-accent)] ${
+                  isActive
+                    ? "text-[var(--ink)]"
+                    : "text-[var(--muted-ink)] hover:text-[var(--ink)]"
+                }`}
               >
-                <td className="col-start-1 row-start-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--muted-ink)] md:table-cell md:w-40 md:py-4 md:pr-4">
-                  {entry.year}
-                </td>
+                {isActive && (
+                  <motion.span
+                    layoutId="pub-filter-pill"
+                    transition={
+                      reduceMotion
+                        ? { duration: 0 }
+                        : { type: "spring", stiffness: 420, damping: 36 }
+                    }
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full border border-[color-mix(in_srgb,var(--field-accent)_45%,transparent)] bg-[color-mix(in_srgb,var(--field-accent)_12%,var(--surface))]"
+                  />
+                )}
+                <span className="relative">
+                  {kind === "All" ? "All" : `${kind}s`}
+                </span>
+              </button>
+            );
+          })}
+        </div>
 
-                <td className="col-span-2 row-start-2 md:table-cell md:py-4 md:pr-4">
-                  {entry.href ? (
-                    <a
-                      href={entry.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="block text-sm font-medium leading-6 text-[var(--ink)] underline decoration-transparent decoration-1 underline-offset-[3px] transition-colors duration-200 hover:text-[var(--field-accent)] hover:decoration-[var(--field-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--signal-accent)]"
-                    >
-                      {entry.title}
-                    </a>
-                  ) : (
-                    <span className="block text-sm font-medium leading-6 text-[var(--ink)]">
-                      {entry.title}
-                    </span>
-                  )}
-                  {entry.meta && (
-                    <span className="mt-1 block font-mono text-[9px] uppercase leading-5 tracking-[0.1em] text-[var(--muted-ink)]">
-                      {entry.meta}
-                    </span>
-                  )}
-                </td>
-
-                <td className="col-start-2 row-start-1 justify-self-end md:table-cell md:py-4 md:pr-4">
-                  <span
-                    className={`inline-flex items-center gap-1.5 border px-2 py-1 font-mono text-[8px] font-bold tracking-[0.14em] ${
-                      entry.type === "PAPER"
-                        ? "border-[color-mix(in_srgb,var(--blue-accent)_38%,transparent)] text-[var(--blue-accent)]"
-                        : "border-[color-mix(in_srgb,var(--signal-accent)_38%,transparent)] text-[var(--signal-accent)]"
-                    }`}
-                  >
-                    {entry.type === "PAPER" ? (
-                      <IconFileText className="h-3 w-3" stroke={1.6} />
-                    ) : (
-                      <IconShieldLock className="h-3 w-3" stroke={1.6} />
-                    )}
-                    {entry.type}
-                  </span>
-                </td>
-
-                <td
-                  className={`col-start-2 row-start-3 justify-self-end md:table-cell md:py-4 md:text-right ${
-                    entry.href ? "" : "hidden"
+        <div className="grid gap-5 md:grid-cols-2">
+          {shownLedger.map((entry, index) => (
+            <motion.article
+              key={entry.id}
+              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{
+                duration: 0.35,
+                delay: Math.min(index, 5) * 0.06,
+                ease: "easeOut",
+              }}
+              onMouseMove={handleSpotlight}
+              className="ledger-card spotlight-card"
+            >
+              <span aria-hidden="true" className="ledger-card__ghost">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <p className="ledger-card__venue">{entry.venue}</p>
+              <h3 className="ledger-card__title">
+                {entry.href ? (
+                  <a href={entry.href} target="_blank" rel="noreferrer">
+                    {entry.title}
+                  </a>
+                ) : (
+                  entry.title
+                )}
+              </h3>
+              {entry.detail && (
+                <p className="ledger-card__detail">{entry.detail}</p>
+              )}
+              <p className="ledger-card__foot">
+                <span
+                  className={`ledger-card__badge${
+                    entry.type === "Paper"
+                      ? " ledger-card__badge--paper"
+                      : " ledger-card__badge--patent"
                   }`}
                 >
-                  {entry.href ? (
-                    <a
-                      href={entry.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 font-mono text-[9px] font-bold tracking-[0.16em] text-[var(--field-accent)] hover:text-[var(--signal-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--signal-accent)]"
-                    >
-                      VIEW
-                      <IconArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
+                  {entry.type === "Paper" ? (
+                    <IconFileText className="h-3.5 w-3.5" stroke={1.6} />
                   ) : (
-                    <span
-                      aria-label="No public link"
-                      className="font-mono text-[10px] text-[var(--muted-ink)]"
-                    >
-                      —
-                    </span>
+                    <IconShieldLock className="h-3.5 w-3.5" stroke={1.6} />
                   )}
-                </td>
-              </motion.tr>
-            ))}
-          </motion.tbody>
-        </table>
+                  {entry.type}
+                </span>
+                {entry.publisher && entry.href ? (
+                  <a
+                    href={entry.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="ledger-card__publisher"
+                  >
+                    {entry.publisher}
+                    <IconArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                ) : (
+                  entry.publisher && (
+                    <span className="ledger-card__publisher">
+                      {entry.publisher}
+                    </span>
+                  )
+                )}
+              </p>
+            </motion.article>
+          ))}
+        </div>
 
-        <div className="mt-5 space-y-1.5 border-t border-[color-mix(in_srgb,var(--blue-accent)_18%,transparent)] pt-4 text-xs leading-6 text-[var(--muted-ink)]">
+        <div className="research-ledger__disclosures mt-6 space-y-1.5 border-t border-[color-mix(in_srgb,var(--blue-accent)_18%,transparent)] pt-4 text-xs leading-6 text-[var(--muted-ink)]">
           <p>{RUGVED_DATA.disclosures.research}</p>
           <p>{RUGVED_DATA.disclosures.patents}</p>
         </div>

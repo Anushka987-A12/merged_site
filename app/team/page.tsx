@@ -4,7 +4,6 @@ import React, { useState } from "react";
 import Image from "next/image";
 import TacticalCard from "@/components/ui/TacticalCard";
 import {
-  IconUserCheck,
   IconArrowUpRight,
   IconShieldCheck,
   IconSettings,
@@ -12,7 +11,6 @@ import {
   IconSearch,
   IconRobot,
   IconCpu,
-  IconCamera,
 } from "@tabler/icons-react";
 import Link from "next/link";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
@@ -253,7 +251,7 @@ export default function TeamPage() {
                       alt={`${activeDiv.title} division`}
                       fill
                       sizes="(min-width: 1280px) 900px, 100vw"
-                      className="object-cover"
+                      className="object-contain"
                     />
                   ) : (
                     <div
@@ -263,19 +261,11 @@ export default function TeamPage() {
                   )}
 
                   {!activeDiv.photo && (
-                    <>
-                      <div className="relative flex flex-1 items-center justify-center py-8">
-                        <div className="flex h-24 w-24 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--field-accent)_32%,transparent)] bg-[color-mix(in_srgb,var(--page)_48%,transparent)] text-[var(--field-accent)] shadow-[0_0_46px_color-mix(in_srgb,var(--field-accent)_16%,transparent)] transition-transform duration-500 group-hover:scale-105">
-                          <ActiveIcon className="h-10 w-10 opacity-90" />
-                        </div>
+                    <div className="relative flex flex-1 items-center justify-center py-8">
+                      <div className="flex h-24 w-24 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--field-accent)_32%,transparent)] bg-[color-mix(in_srgb,var(--page)_48%,transparent)] text-[var(--field-accent)] shadow-[0_0_46px_color-mix(in_srgb,var(--field-accent)_16%,transparent)] transition-transform duration-500 group-hover:scale-105">
+                        <ActiveIcon className="h-10 w-10 opacity-90" />
                       </div>
-                      <div className="relative flex items-end justify-between gap-4 border-t border-[color-mix(in_srgb,var(--blue-accent)_16%,transparent)] pt-4">
-                        <p className="max-w-[32ch] text-[11px] leading-5 tracking-wide text-[var(--muted-ink)]">
-                          Team photography will be published here.
-                        </p>
-                        <IconCamera className="h-4 w-4 shrink-0 text-[var(--blue-accent)] opacity-60" />
-                      </div>
-                    </>
+                    </div>
                   )}
                 </div>
 
@@ -326,13 +316,10 @@ export default function TeamPage() {
       >
         <div className="grid gap-6 md:grid-cols-[1.2fr_0.8fr] md:items-center">
           <div>
-            <div className="inline-flex items-center gap-2 text-[12px] font-semibold text-[var(--field-accent)]">
-              <IconUserCheck className="h-4 w-4" /> Join us &bull; MIT Manipal students
-            </div>
-            <h2 className="mt-3 font-commissioner text-[24px] font-bold text-[var(--ink)] md:text-[30px]">
+            <h2 className="mt-3 text-center font-commissioner text-[24px] font-bold text-[var(--ink)] md:text-[30px]">
               Join the Team
             </h2>
-            <p className="mt-2 text-[14px] leading-relaxed text-[var(--muted-ink)]">
+            <p className="mt-2 text-center text-[14px] leading-relaxed text-[var(--muted-ink)]">
               Join our electronics, mechanical, research or computing teams and build real-world defence robotics.
             </p>
           </div>
@@ -342,7 +329,7 @@ export default function TeamPage() {
               href="/contact"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-[var(--field-accent)] px-6 py-3.5 font-bold text-[#071720] hover:bg-[color-mix(in_srgb,var(--field-accent)_85%,white)] transition-colors shadow-[0_0_20px_color-mix(in_srgb,var(--field-accent)_25%,transparent)]"
             >
-              APPLY TO JOIN <IconArrowUpRight className="h-4 w-4" />
+              Apply to join <IconArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

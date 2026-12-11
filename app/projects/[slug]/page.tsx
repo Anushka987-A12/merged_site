@@ -52,9 +52,9 @@ export default async function ProjectDetailPage({
       data-background-slot="project-detail"
       className="project-detail relative isolate mx-auto min-h-screen max-w-[1360px] px-5 pb-24 pt-8 md:px-10 md:pt-12"
     >
-      <Link href="/projects" className="project-back-link">
+      <Link href="/projects" className="project-back-link project-back-link--centered">
         <IconArrowLeft className="h-4 w-4" />
-        ALL PROJECTS
+        All projects
       </Link>
 
       <ParallaxHero project={project} />
@@ -69,16 +69,13 @@ export default async function ProjectDetailPage({
         aria-labelledby="capabilities-heading"
         className="mt-16 md:mt-24"
       >
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] pb-4">
+        <div className="mb-8 border-b border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] pb-4 text-center">
           <h2
             id="capabilities-heading"
             className="font-commissioner text-2xl font-bold text-[var(--ink)] md:text-3xl"
           >
             Capabilities
           </h2>
-          <p className="max-w-[36ch] text-[11px] leading-6 text-[var(--muted-ink)]">
-            Scroll the dossier to step through the platform&rsquo;s systems.
-          </p>
         </div>
 
         <CapabilityScroller capabilities={project.capabilities} />
@@ -86,11 +83,7 @@ export default async function ProjectDetailPage({
 
       <ProjectPager previous={previousProject} next={nextProject} />
 
-      <footer className="project-source mt-10">
-        <p>
-          Capabilities are summarized from the RUGVED brochure. Contact the
-          team for current implementation status and technical specifications.
-        </p>
+      <footer className="project-source project-source--centered mt-10">
         <a href={project.sourceUrl} target="_blank" rel="noreferrer">
           {project.sourceLabel}
           <IconArrowUpRight className="h-4 w-4" />

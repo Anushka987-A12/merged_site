@@ -20,12 +20,12 @@ export function ProjectPager({
       >
         <span className="inline-flex items-center gap-2 font-mono text-[9px] font-bold tracking-[0.18em] text-[var(--muted-ink)]">
           <IconArrowLeft className="h-3.5 w-3.5" />
-          PREVIOUS
+          Previous
         </span>
         <span className="font-commissioner text-xl font-bold tracking-tight text-[var(--ink)] transition-colors group-hover:text-[var(--field-accent)] md:text-2xl">
           {previous.title}
         </span>
-        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--muted-ink)]">
+        <span className="font-mono text-[9px] tracking-[0.16em] text-[var(--muted-ink)]">
           {previous.code} · {previous.category}
         </span>
       </Link>
@@ -35,13 +35,13 @@ export function ProjectPager({
         className="group flex flex-col items-end gap-3 bg-[color-mix(in_srgb,var(--surface)_72%,var(--page))] p-5 text-right focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[var(--signal-accent)] md:p-6"
       >
         <span className="inline-flex items-center gap-2 font-mono text-[9px] font-bold tracking-[0.18em] text-[var(--muted-ink)]">
-          NEXT
+          Next
           <IconArrowRight className="h-3.5 w-3.5" />
         </span>
         <span className="font-commissioner text-xl font-bold tracking-tight text-[var(--ink)] transition-colors group-hover:text-[var(--field-accent)] md:text-2xl">
           {next.title}
         </span>
-        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--muted-ink)]">
+        <span className="font-mono text-[9px] tracking-[0.16em] text-[var(--muted-ink)]">
           {next.code} · {next.category}
         </span>
       </Link>

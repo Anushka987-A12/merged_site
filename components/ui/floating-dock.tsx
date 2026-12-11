@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
-import { IconLayoutNavbarCollapse } from "@tabler/icons-react";
+import { IconLayoutNavbarCollapse, IconX } from "@tabler/icons-react";
 
 export interface DockItem {
   title: string;
@@ -51,13 +51,20 @@ const FloatingDockMobile = ({
           {items.map((item, idx) => {
             const isExternal = item.href.startsWith("http");
             const content = (
-              <div
-                className={
-                  "floating-dock-item flex h-11 w-11 items-center justify-center rounded-full" +
-                  (item.active ? " is-active" : "")
-                }
-              >
-                <div className="h-5 w-5">{item.icon}</div>
+              <div className="floating-dock-menu-item">
+                <span
+                  className={`floating-dock-menu-label${item.active ? " is-active" : ""}`}
+                >
+                  {item.title}
+                </span>
+                <span
+                  className={
+                    "floating-dock-item flex h-11 w-11 items-center justify-center rounded-full" +
+                    (item.active ? " is-active" : "")
+                  }
+                >
+                  <span className="h-5 w-5">{item.icon}</span>
+                </span>
               </div>
             );
 
@@ -98,7 +105,11 @@ const FloatingDockMobile = ({
         aria-expanded={open}
         className="floating-dock floating-dock__fab flex h-12 w-12 items-center justify-center rounded-full"
       >
-        <IconLayoutNavbarCollapse className="h-5 w-5" aria-hidden="true" />
+        {open ? (
+          <IconX className="h-5 w-5" aria-hidden="true" />
+        ) : (
+          <IconLayoutNavbarCollapse className="h-5 w-5" aria-hidden="true" />
+        )}
       </button>
     </div>
   );
@@ -215,6 +226,13 @@ function IconContainer({
     </div>
   );
 
+  const linkContent = (
+    <>
+      {innerElement}
+      <span className="floating-dock-item__label">{title}</span>
+    </>
+  );
+
   if (isExternal) {
     return (
       <a
@@ -224,7 +242,7 @@ function IconContainer({
         aria-label={title}
         className="floating-dock__link"
       >
-        {innerElement}
+        {linkContent}
       </a>
     );
   }
@@ -236,7 +254,7 @@ function IconContainer({
       aria-current={active ? "page" : undefined}
       className="floating-dock__link"
     >
-      {innerElement}
+      {linkContent}
     </Link>
   );
 }

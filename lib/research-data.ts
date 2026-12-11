@@ -80,12 +80,12 @@ export const PATENTS: PatentEntry[] = [
     status: "Published · as stated in the brochure",
   },
   {
-    title: "Re-identification system",
+    title: "Re-identification System",
     applicationNumber: "202641043765",
     status: "Status not stated in the brochure",
   },
   {
-    title: "Low-light vision system",
+    title: "Low-light Vision System",
     applicationNumber: "202641016771",
     status: "Status not stated in the brochure",
   },

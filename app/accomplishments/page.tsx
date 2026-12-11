@@ -19,11 +19,11 @@ export default function AccomplishmentsPage() {
       <SectionAtmosphere variant="accomplishments" />
 
       {/* ── Page header ───────────────────────────────── */}
-      <header className="border-b border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] pb-8 md:pb-10">
+      <header className="border-b border-[color-mix(in_srgb,var(--blue-accent)_24%,transparent)] pb-8 text-center md:pb-10">
         <h1 className="font-commissioner text-4xl font-bold tracking-tight text-[var(--ink)] md:text-6xl">
           Accomplishments
         </h1>
-        <p className="mt-4 max-w-[64ch] text-sm leading-7 text-[var(--muted-ink)] md:text-base">
+        <p className="mx-auto mt-4 max-w-[64ch] text-sm leading-7 text-[var(--muted-ink)] md:text-base">
           Competition results and milestones reported by the RUGVED team across
           robotics, AI and engineering.
         </p>
@@ -31,13 +31,13 @@ export default function AccomplishmentsPage() {
 
       {/* ── Timeline section ──────────────────────────── */}
       <section aria-labelledby="accomplishments-heading">
-        <div className="mb-7 flex items-center gap-3">
+        <div className="mb-7 flex items-center justify-center gap-3 text-center">
           <IconTrophy className="h-5 w-5 text-[var(--signal-accent)]" />
           <h2
             id="accomplishments-heading"
             className="font-commissioner text-2xl font-bold text-[var(--ink)] md:text-3xl"
           >
-            Project timeline
+            Project Timeline
           </h2>
         </div>
 

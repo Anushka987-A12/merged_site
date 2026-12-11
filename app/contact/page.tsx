@@ -1,7 +1,6 @@
 "use client";
 
 import type { FormEvent } from "react";
-import Link from "next/link";
 import { IconArrowUpRight, IconMail, IconMapPin } from "@tabler/icons-react";
 import { SectionAtmosphere } from "@/components/section-atmosphere";
 
@@ -49,11 +48,11 @@ export default function ContactPage() {
     >
       <SectionAtmosphere variant="contact" />
 
-      <header className="contact-heading">
+      <header className="contact-heading text-center">
         <h1 className="font-commissioner text-5xl font-bold tracking-[-0.04em] text-[var(--ink)] md:text-7xl">
-          Reach out.
+          Reach Out
         </h1>
-        <p className="mt-4 max-w-[58ch] text-base leading-8 text-[var(--muted-ink)]">
+        <p className="mx-auto mt-4 max-w-[58ch] text-base leading-8 text-[var(--muted-ink)]">
           Questions about our work, research or collaboration? We’d be glad to
           hear from you.
         </p>
@@ -64,9 +63,9 @@ export default function ContactPage() {
           <div>
             <h2
               id="contact-info-title"
-              className="font-commissioner text-2xl font-bold text-[var(--ink)]"
+              className="text-center font-commissioner text-2xl font-bold text-[var(--ink)]"
             >
-              Contact information
+              Contact Information
             </h2>
           </div>
 
@@ -112,31 +111,18 @@ export default function ContactPage() {
               Official site <IconArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
-
-          <p className="contact-info__source">
-            The team email is listed in{" "}
-            <a
-              href="https://www.manipal.edu/content/dam/manipal/mu/mit/images/ad_sw/Ingenuity2022.pdf"
-              target="_blank"
-              rel="noreferrer"
-            >
-              MAHE’s 2022 Ingenuity compendium
-            </a>
-            .
-          </p>
         </section>
 
         <section className="contact-form-panel" aria-labelledby="contact-form-title">
-          <div className="flex items-start justify-between gap-4">
+          <div>
             <div>
               <h2
                 id="contact-form-title"
-                className="font-commissioner text-2xl font-bold text-[var(--ink)]"
+                className="text-center font-commissioner text-2xl font-bold text-[var(--ink)]"
               >
-                Email form
+                Email Form
               </h2>
             </div>
-            <span className="contact-form-panel__status">EMAIL DRAFT</span>
           </div>
 
           <form
@@ -175,14 +161,6 @@ export default function ContactPage() {
             </p>
           </form>
         </section>
-      </div>
-
-      <div className="contact-bottom-link">
-        <span>Prefer to explore first?</span>
-        <Link href="/projects">
-          View the platforms
-          <IconArrowUpRight className="h-4 w-4" />
-        </Link>
       </div>
     </main>
   );

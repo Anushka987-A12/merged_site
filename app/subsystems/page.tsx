@@ -10,6 +10,7 @@ import {
   IconRobot,
   IconCpu,
   IconArrowUpRight,
+  IconPhoto,
 } from "@tabler/icons-react";
 import { motion, AnimatePresence } from "motion/react";
 import { SectionAtmosphere } from "@/components/section-atmosphere";
@@ -132,7 +133,7 @@ function SubsystemsContent() {
             transition={{ duration: 0.5 }}
           >
             <h1 className={`font-commissioner text-5xl font-bold leading-none tracking-tight md:text-7xl ${colors.textPrimary}`}>
-              Subsystems
+              Subsystems &amp; Team
             </h1>
           </motion.div>
         </header>
@@ -230,6 +231,27 @@ function SubsystemsContent() {
                 </div>
               </div>
 
+              <section aria-labelledby="active-team-heading" className="theme-rule mt-10 space-y-6 border-t pt-8 md:mt-14 md:pt-10">
+                <h3 id="active-team-heading" className="font-commissioner text-2xl font-bold tracking-tight text-[var(--ink)] md:text-4xl">
+                  Meet the {activeDiv.title} team
+                </h3>
+                <div className="team-member-grid">
+                  {Array.from({ length: 4 }, (_, index) => (
+                    <article className="team-member-card" key={index}>
+                      <div className="team-member-photo" role="img" aria-label={`Team member ${index + 1} photo placeholder`}>
+                        <div className="team-member-photo__placeholder">
+                          <IconPhoto className="team-photo-frame__icon" aria-hidden="true" />
+                          <span>Member photo</span>
+                        </div>
+                      </div>
+                      <div className="team-member-card__copy">
+                        <h4 className="font-commissioner text-xl font-bold text-[var(--ink)]">Member name</h4>
+                        <p className="mt-1 text-sm text-[var(--muted-ink)]">Role</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </section>
             </div>
           </motion.div>
         </AnimatePresence>

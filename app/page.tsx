@@ -72,7 +72,7 @@ function TimelineSpotlightItem({
       viewport={{ once: true, margin: "-36px" }}
       transition={{ duration: 0.55, ease: "easeOut" }}
       data-side={index % 2 === 0 ? "left" : "right"}
-      className="timeline-row relative my-1 flex w-full items-center md:my-2"
+      className="timeline-row relative my-0 flex w-full items-center"
     >
       <div className="timeline-row__column">
         <motion.article
@@ -634,7 +634,7 @@ export default function Home() {
     restDelta: 0.001,
   });
   return (
-    <main className="home-page mx-auto max-w-[1440px] space-y-24 px-5 pb-12 md:space-y-32 md:px-8">
+    <main className="home-page mx-auto max-w-[1440px] space-y-16 px-5 pb-12 md:space-y-20 md:px-8">
       <section
         className="home-hero relative isolate left-1/2 -translate-x-1/2 overflow-hidden"
         aria-labelledby="home-title"
@@ -661,8 +661,11 @@ export default function Home() {
           <header className="home-timeline__header">
             <div>
               <h2 className="font-commissioner text-4xl font-bold tracking-tight text-[var(--ink)] md:text-6xl">
-                Our milestones
+                Milestones &amp; accomplishments
               </h2>
+              <p className="mt-4 max-w-[64ch] text-sm leading-7 text-[var(--muted-ink)] md:text-base">
+                Competition results and milestones reported by the RUGVED team across robotics, AI and engineering.
+              </p>
             </div>
           </header>
           <div className="timeline-layout">
@@ -673,7 +676,7 @@ export default function Home() {
                 trackRef={trackRef}
                 onActiveIndexChange={setActiveTimelineIndex}
               />
-              <div className="relative z-10 flex flex-col gap-8 md:gap-10">
+              <div className="relative z-10 flex flex-col gap-2 md:gap-3">
                 {EVENTS.map((event, index) => (
                   <TimelineSpotlightItem
                     key={event.id}

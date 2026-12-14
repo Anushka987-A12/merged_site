@@ -3124,6 +3124,91 @@ main h2 {
   transform: translateY(-3px);
   box-shadow: 0 16px 40px rgb(0 0 0 / 26%);
 }
+.ledger-card.is-active {
+  border-color: var(--field-accent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--field-accent) 45%, transparent),
+    0 16px 40px rgb(0 0 0 / 26%);
+}
+
+/* Accomplishments flow — seamless borderless entries that fade in/out. */
+.ms-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  border: 1px solid color-mix(in srgb, var(--blue-accent) 20%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--surface) 45%, transparent);
+  padding: clamp(20px, 3vw, 36px);
+}
+@media (min-width: 1024px) {
+  .ms-stage {
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 2rem 2.5rem;
+  }
+}
+/* Sight line shared by spiral and entries — sticks at viewport middle. */
+.ms-readline {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  position: sticky;
+  top: 50%;
+  height: 0;
+  margin-bottom: -1px;
+  border-top: 1px solid color-mix(in srgb, var(--field-accent) 32%, transparent);
+  pointer-events: none;
+}
+.ms-step {
+  min-height: 78svh;
+  display: grid;
+  align-items: center;
+}
+.ms-entry {
+  position: relative;
+  padding: 28px 6px 32px;
+  scroll-margin-top: 12svh;
+}
+.ms-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+.ms-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--field-accent) 45%, transparent);
+  border-radius: 999px;
+  color: var(--field-accent);
+  font-family: var(--font-code), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.ms-tag {
+  color: var(--muted-ink);
+  font-family: var(--font-code), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.ms-flow > li + li .ms-entry {
+  border-top: 1px solid color-mix(in srgb, var(--blue-accent) 14%, transparent);
+}
+.ms-entry .ledger-card__title,
+.ms-entry .ledger-card__venue,
+.ms-entry .ledger-card__ghost {
+  transition: color 300ms ease, opacity 300ms ease;
+}
+.ms-entry.is-dim .ledger-card__title {
+  color: var(--muted-ink);
+}
+.ms-entry.is-dim .ledger-card__venue,
+.ms-entry.is-dim .ledger-card__ghost {
+  opacity: 0.55;
+}
 .ledger-card__ghost {
   position: absolute;
   z-index: 0;

@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { IconTrophy } from "@tabler/icons-react";
 import { SectionAtmosphere } from "@/components/section-atmosphere";
-import { AchievementsTimeline } from "@/components/achievements-timeline";
-import { RUGVED_DATA } from "@/lib/rugved-data";
+import { AccomplishmentsSpiral } from "@/components/accomplishments-spiral";
 
 export const metadata: Metadata = {
   title: "Accomplishments",
@@ -41,12 +40,7 @@ export default function AccomplishmentsPage() {
           </h2>
         </div>
 
-        {/*
-          AchievementsTimeline is a 'use client' component.
-          It receives the milestones array from the server-rendered data layer
-          so the content is in markup for SEO/no-JS fallback.
-        */}
-        <AchievementsTimeline milestones={RUGVED_DATA.milestones} />
+        <AccomplishmentsSpiral />
       </section>
     </main>
   );

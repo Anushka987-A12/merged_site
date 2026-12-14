@@ -1,6 +1,5 @@
 "use client";
 import React, { Suspense } from "react";
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   IconShieldCheck,
@@ -9,7 +8,6 @@ import {
   IconSearch,
   IconRobot,
   IconCpu,
-  IconArrowUpRight,
   IconPhoto,
 } from "@tabler/icons-react";
 import { motion, AnimatePresence } from "motion/react";
@@ -21,7 +19,6 @@ import { SectionAtmosphere } from "@/components/section-atmosphere";
 interface Division {
   code: string;
   slug: string;
-  detail?: string;
   title: string;
   icon: React.ComponentType<{ className?: string }>;
   summary: string;
@@ -41,7 +38,6 @@ const DIVISIONS: Division[] = [
   {
     code: "S-04",
     slug: "research",
-    detail: "ai-research",
     title: "Research",
     icon: IconSearch,
     summary:
@@ -51,7 +47,6 @@ const DIVISIONS: Division[] = [
   {
     code: "S-05",
     slug: "ai-robotics",
-    detail: "ai-robotics",
     title: "AI and Robotics",
     icon: IconRobot,
     summary:
@@ -61,7 +56,6 @@ const DIVISIONS: Division[] = [
   {
     code: "S-02",
     slug: "management",
-    detail: "management",
     title: "Management",
     icon: IconSettings,
     summary:
@@ -71,7 +65,6 @@ const DIVISIONS: Division[] = [
   {
     code: "S-03",
     slug: "electronics",
-    detail: "electronics",
     title: "Electronics",
     icon: IconCircuitCapacitor,
     summary:
@@ -81,7 +74,6 @@ const DIVISIONS: Division[] = [
   {
     code: "S-06",
     slug: "mechanical",
-    detail: "mechanical",
     title: "Mechanical",
     icon: IconCpu,
     summary:
@@ -174,12 +166,12 @@ function SubsystemsContent() {
             className="theme-rule py-5 md:py-8"
           >
             <div className="flex flex-col">
-              <div className="flex flex-col gap-4 pb-6 md:flex-row md:items-center md:gap-6 md:pb-8">
-                <div className="flex items-center gap-5">
+              <div className="flex flex-col items-center gap-4 pb-6 md:pb-8">
+                <div className="flex items-center justify-center gap-5">
                   <div className="flex h-14 w-14 shrink-0 items-center justify-center text-[var(--blue-accent)] md:h-16 md:w-16">
                     <ActiveIcon className="h-10 w-10 opacity-90 md:h-12 md:w-12" />
                   </div>
-                  <div>
+                  <div className="text-center">
                     <h2 className={`font-commissioner text-4xl font-bold leading-tight tracking-tight md:text-6xl ${colors.textPrimary}`}>
                       {activeDiv.title}
                     </h2>
@@ -187,7 +179,7 @@ function SubsystemsContent() {
                 </div>
               </div>
 
-              <div className="grid items-center gap-8 pt-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pt-8">
+              <div className="mx-auto grid max-w-3xl items-center justify-items-center gap-8 pt-6 lg:pt-8">
                 <div
                   aria-hidden="true"
                   className="relative flex min-h-[220px] w-full items-center justify-center overflow-hidden border border-[color-mix(in_srgb,var(--blue-accent)_20%,transparent)] bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--blue-accent)_12%,transparent),transparent_68%)] lg:min-h-[360px]"
@@ -197,42 +189,16 @@ function SubsystemsContent() {
                   <ActiveIcon className="relative h-16 w-16 text-[var(--blue-accent)] opacity-80 lg:h-20 lg:w-20" />
                 </div>
 
-                <div className="py-4 flex flex-col justify-center space-y-8">
-                  <p className={`max-w-[60ch] line-clamp-3 text-[15px] leading-relaxed md:text-base ${colors.textPrimary}`}>
+                <div className="flex w-full flex-col items-center justify-center space-y-8 py-4 text-center">
+                  <p className={`mx-auto max-w-[60ch] line-clamp-3 text-[15px] leading-relaxed md:text-base ${colors.textPrimary}`}>
                     {activeDiv.summary}
                   </p>
-
-                  {activeDiv.detail && (
-                    <Link
-                      href={`/subsystems/${activeDiv.detail}`}
-                      className="inline-flex w-fit items-center gap-2 font-mono text-[10px] font-bold tracking-[0.17em] text-[var(--field-accent)] transition-colors hover:text-[var(--signal-accent)]"
-                    >
-                      FULL {activeDiv.title.toUpperCase()} PAGE <IconArrowUpRight className="h-4 w-4" />
-                    </Link>
-                  )}
-
-                  <div className="theme-rule space-y-4 border-t pt-5">
-                    <h3 id="active-work-areas-heading" className={`text-[11px] uppercase tracking-[0.2em] font-bold ${colors.textSecondary}`}>
-                      Key Work Areas
-                    </h3>
-                    <ul aria-labelledby="active-work-areas-heading" className="flex flex-col items-start gap-3">
-                      {activeDiv.workAreas.map((area) => (
-                        <li
-                          key={area}
-                          className={`inline-flex items-center gap-2 text-sm font-medium md:text-base ${colors.textPrimary}`}
-                        >
-                          <span className="h-1.5 w-1.5 rounded-full bg-[var(--field-accent)]" />
-                          {area}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
 
                 </div>
               </div>
 
               <section aria-labelledby="active-team-heading" className="theme-rule mt-10 space-y-6 border-t pt-8 md:mt-14 md:pt-10">
-                <h3 id="active-team-heading" className="font-commissioner text-2xl font-bold tracking-tight text-[var(--ink)] md:text-4xl">
+                <h3 id="active-team-heading" className="text-center font-commissioner text-2xl font-bold tracking-tight text-[var(--ink)] md:text-4xl">
                   Meet the {activeDiv.title} team
                 </h3>
                 <div className="team-member-grid">

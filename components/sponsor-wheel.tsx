@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, MouseEvent } from "react";
 import { useReducedMotion } from "motion/react";
 
@@ -25,9 +25,22 @@ const SPONSORS = [
 export function SponsorWheel() {
   const reduceMotion = useReducedMotion();
   const [pausedIndex, setPausedIndex] = useState<number | null>(null);
+  const [offscreen, setOffscreen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
   // Hover/focus never pause the wheel. First click on a logo freezes the
   // rotation and highlights it; clicking the frozen logo follows its link.
   const paused = pausedIndex !== null && !reduceMotion;
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setOffscreen(!entry.isIntersecting),
+      { rootMargin: "120px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const handleLogoClick = (index: number) => (event: MouseEvent<HTMLAnchorElement>) => {
     if (reduceMotion) return;
@@ -38,9 +51,9 @@ export function SponsorWheel() {
   };
 
   return (
-    <div className="sponsor-wheel-wrap">
+    <div className="sponsor-wheel-wrap" ref={wrapRef}>
       <div
-        className={`sponsor-wheel${paused ? " is-paused" : ""}`}
+        className={`sponsor-wheel${paused ? " is-paused" : ""}${offscreen ? " is-offscreen" : ""}`}
         role="group"
         aria-label="Rotating cylinder of RUGVED sponsors and partners"
         onMouseLeave={() => setPausedIndex(null)}

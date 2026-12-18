@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { IconTrophy } from "@tabler/icons-react";
 import { SectionAtmosphere } from "@/components/section-atmosphere";
-import { AccomplishmentsSpiral } from "@/components/accomplishments-spiral";
+import { AccomplishmentsList } from "@/components/accomplishments-list";
 
 export const metadata: Metadata = {
   title: "Accomplishments",
@@ -40,7 +40,7 @@ export default function AccomplishmentsPage() {
           </h2>
         </div>
 
-        <AccomplishmentsSpiral />
+        <AccomplishmentsList />
       </section>
     </main>
   );

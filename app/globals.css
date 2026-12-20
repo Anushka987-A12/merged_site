@@ -635,8 +635,6 @@ html.dark [class*="text-gray-4"], html.dark [class*="text-gray-5"], html.dark [c
   inset: 0;
   overflow: hidden;
   border-radius: 50%;
-  -webkit-backdrop-filter: blur(1.2px);
-  backdrop-filter: blur(1.2px);
   animation: ascii-propeller-spin var(--rotor-duration) linear infinite;
 }
 .ascii-drone-background__rotor--front-right .ascii-drone-background__rotor-spin,
@@ -1073,10 +1071,8 @@ html.dark [class*="text-gray-4"], html.dark [class*="text-gray-5"], html.dark [c
   padding: 12px 10px;
   border: 1px solid color-mix(in srgb, var(--blue-accent) 20%, transparent);
   border-radius: 14px;
-  background: color-mix(in srgb, var(--page) 42%, transparent);
+  background: color-mix(in srgb, var(--surface) 88%, var(--page));
   box-shadow: 0 10px 32px rgb(0 0 0 / 12%);
-  -webkit-backdrop-filter: blur(8px) saturate(112%);
-  backdrop-filter: blur(8px) saturate(112%);
   color: var(--ink);
   text-decoration: none;
   backface-visibility: hidden;
@@ -1139,7 +1135,8 @@ html.dark [class*="text-gray-4"], html.dark [class*="text-gray-5"], html.dark [c
   opacity: 1;
 }
 /* Rotation freezes only when a sponsor is clicked — never on hover/focus. */
-.sponsor-wheel.is-paused .sponsor-wheel__track {
+.sponsor-wheel.is-paused .sponsor-wheel__track,
+.sponsor-wheel.is-offscreen .sponsor-wheel__track {
   animation-play-state: paused;
 }
 .sponsor-wheel__hint {
@@ -3123,6 +3120,165 @@ main h2 {
   border-color: color-mix(in srgb, var(--field-accent) 55%, transparent);
   transform: translateY(-3px);
   box-shadow: 0 16px 40px rgb(0 0 0 / 26%);
+}
+.ledger-card.is-active {
+  border-color: var(--field-accent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--field-accent) 45%, transparent),
+    0 16px 40px rgb(0 0 0 / 26%);
+}
+
+/* Accomplishments chapters — one milestone per screen, centered editorial. */
+.ms-chapters {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+@media (min-width: 1024px) {
+  .ms-chapters {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 0;
+  }
+}
+.ms-rail {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .ms-rail {
+    display: block;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+}
+.ms-rail__dots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  height: 100%;
+}
+.ms-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--blue-accent) 35%, transparent);
+  cursor: pointer;
+  transition: background-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+.ms-dot:hover {
+  background: color-mix(in srgb, var(--field-accent) 70%, transparent);
+  transform: scale(1.25);
+}
+.ms-dot.is-active {
+  background: var(--field-accent);
+  transform: scale(1.35);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--field-accent) 65%, transparent);
+}
+.ms-dot:focus-visible {
+  outline: 2px solid var(--signal-accent);
+  outline-offset: 3px;
+}
+.ms-chapter-flow {
+  display: grid;
+  min-width: 0;
+}
+.ms-chapter {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 18px;
+  min-height: 92svh;
+  padding: 48px 12px;
+  text-align: center;
+  will-change: transform, opacity;
+}
+.ms-chapter__ghost {
+  position: absolute;
+  top: 6%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: transparent;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(6rem, 17vw, 11rem);
+  font-weight: 800;
+  line-height: 1;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--blue-accent) 28%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+.ms-chapter__eyebrow {
+  color: var(--field-accent);
+  font-family: var(--font-code), monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+.ms-chapter__title {
+  max-width: 22ch;
+  color: var(--ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.9rem, 4.2vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.ms-chapter__art {
+  width: min(320px, 78vw);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--blue-accent) 24%, transparent);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 30%);
+}
+.ms-art__fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: var(--field-accent);
+  font-family: var(--font-display), sans-serif;
+  font-size: 3rem;
+  font-weight: 800;
+}
+.ms-chapter__detail {
+  max-width: 58ch;
+  color: var(--muted-ink);
+  font-size: 15px;
+  line-height: 1.8;
+}
+.ms-meta--center {
+  justify-content: center;
+}
+.ms-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 12px;
+}
+.ms-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid color-mix(in srgb, var(--field-accent) 45%, transparent);
+  border-radius: 999px;
+  color: var(--field-accent);
+  font-family: var(--font-code), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.ms-tag {
+  color: var(--muted-ink);
+  font-family: var(--font-code), monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
 }
 .ledger-card__ghost {
   position: absolute;

@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import TacticalCard from "@/components/ui/TacticalCard";
+import { DivisionProfileGrid } from "@/components/division-profile-grid";
 import {
   IconArrowUpRight,
   IconShieldCheck,
@@ -241,33 +241,13 @@ export default function TeamPage() {
                 </div>
               </div>
 
-              {/* Photo panel on top, wide; text below in two columns on large screens */}
+              {/* Member profile cards: 7 placeholder cards per division */}
               <div className="flex flex-col gap-8 pt-6 md:pt-8">
-                {/* Division photo slot: shows the photo when set, placeholder otherwise */}
-                <div className="group relative flex min-h-[240px] w-full flex-col justify-between overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--blue-accent)_25%,transparent)] bg-[radial-gradient(ellipse_at_20%_0%,color-mix(in_srgb,var(--field-accent)_12%,transparent),transparent_52%),linear-gradient(145deg,color-mix(in_srgb,var(--surface-raised)_72%,transparent),var(--page))] p-5 md:min-h-[320px] xl:min-h-[380px]">
-                  {activeDiv.photo ? (
-                    <Image
-                      src={activeDiv.photo}
-                      alt={`${activeDiv.title} division`}
-                      fill
-                      sizes="(min-width: 1280px) 900px, 100vw"
-                      className="object-contain"
-                    />
-                  ) : (
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,color-mix(in_srgb,var(--blue-accent)_14%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_srgb,var(--blue-accent)_14%,transparent)_1px,transparent_1px)] [background-size:32px_32px]"
-                    />
-                  )}
-
-                  {!activeDiv.photo && (
-                    <div className="relative flex flex-1 items-center justify-center py-8">
-                      <div className="flex h-24 w-24 items-center justify-center rounded-full border border-[color-mix(in_srgb,var(--field-accent)_32%,transparent)] bg-[color-mix(in_srgb,var(--page)_48%,transparent)] text-[var(--field-accent)] shadow-[0_0_46px_color-mix(in_srgb,var(--field-accent)_16%,transparent)] transition-transform duration-500 group-hover:scale-105">
-                        <ActiveIcon className="h-10 w-10 opacity-90" />
-                      </div>
-                    </div>
-                  )}
-                </div>
+                <DivisionProfileGrid
+                  code={activeDiv.code}
+                  title={activeDiv.title}
+                  leadRole={activeDiv.leadRole}
+                />
 
                 {/* Text & deliverables */}
                 <div className="grid gap-8 lg:grid-cols-[1fr_1fr] lg:gap-12">

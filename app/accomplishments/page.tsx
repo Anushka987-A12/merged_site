@@ -22,7 +22,7 @@ export default function AccomplishmentsPage() {
         <h1 className="font-commissioner text-4xl font-bold tracking-tight text-[var(--ink)] md:text-6xl">
           Accomplishments
         </h1>
-        <p className="mx-auto mt-4 max-w-[64ch] text-sm leading-7 text-[var(--muted-ink)] md:text-base">
+        <p className="mx-auto mt-4 max-w-[64ch] text-base leading-7 text-[var(--muted-ink)]">
           Competition results and milestones reported by the RUGVED team across
           robotics, AI and engineering.
         </p>

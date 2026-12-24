@@ -1,6 +1,7 @@
 "use client";
 
 import type { FormEvent } from "react";
+import { useRef, useState } from "react";
 import { IconArrowUpRight, IconMail, IconMapPin } from "@tabler/icons-react";
 import { SectionAtmosphere } from "@/components/section-atmosphere";
 
@@ -20,6 +21,9 @@ const CONTACTS = [
 ];
 
 export default function ContactPage() {
+  const [sent, setSent] = useState(false);
+  const timer = useRef<number | null>(null);
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -39,6 +43,9 @@ export default function ContactPage() {
       .join("\n");
 
     window.location.href = `mailto:rugved.mit@manipal.edu?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+    setSent(true);
+    if (timer.current) window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setSent(false), 4000);
   }
 
   return (
@@ -132,11 +139,11 @@ export default function ContactPage() {
           >
             <div className="contact-form__row">
               <label>
-                <span>Your name</span>
+                <span>Your name <span aria-hidden="true" className="contact-form__required">*</span></span>
                 <input name="name" autoComplete="name" placeholder="Name" required />
               </label>
               <label>
-                <span>Your email</span>
+                <span>Your email <span aria-hidden="true" className="contact-form__required">*</span></span>
                 <input
                   name="email"
                   type="email"
@@ -151,13 +158,16 @@ export default function ContactPage() {
               <input name="subject" placeholder="What would you like to discuss?" />
             </label>
             <label>
-              <span>Message</span>
+              <span>Message <span aria-hidden="true" className="contact-form__required">*</span></span>
               <textarea name="message" rows={5} placeholder="Write your message" required />
             </label>
-            <button type="submit">Compose email</button>
-            <p id="contact-form-note" className="contact-form__note">
-              This opens your email app with the message pre-filled, addressed to
-              the team. Nothing is stored on this site.
+            <button type="submit" disabled={sent}>
+              {sent ? "Opening your email app…" : "Compose email"}
+            </button>
+            <p id="contact-form-note" className="contact-form__note" role="status">
+              {sent
+                ? "Your email app should open with the message pre-filled. Nothing is stored on this site."
+                : "This opens your email app with the message pre-filled, addressed to the team. Nothing is stored on this site."}
             </p>
           </form>
         </section>

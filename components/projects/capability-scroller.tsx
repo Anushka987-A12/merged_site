@@ -123,7 +123,7 @@ export function CapabilityScroller({
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-[11px]">
+                  <span className="min-w-0 flex-1 text-[11px] leading-snug">
                     {capability.title}
                   </span>
                 </button>

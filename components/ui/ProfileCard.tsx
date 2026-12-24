@@ -517,7 +517,7 @@ const ProfileCard = ({
               </span>
             )}
             <div className={META}>
-              {handle && <span className={HANDLE}>@{handle}</span>}
+              {handle && <span className={HANDLE} title={`@${handle}`}>@{handle}</span>}
               {status && <span className={STATUS}>{status}</span>}
             </div>
             {contactText && (

@@ -144,7 +144,7 @@ export default function TeamPage() {
           </h1>
         </motion.div>
 
-        <p className="max-w-[65ch] text-[14px] md:text-[15px] leading-relaxed text-[var(--muted-ink)]">
+        <p className="max-w-[65ch] text-[16px] leading-relaxed text-[var(--muted-ink)]">
           Explore RUGVED’s multidisciplinary student engineering divisions, technical leads, and core project deliverables at MIT Manipal.
         </p>
       </div>
